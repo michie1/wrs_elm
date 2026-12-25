@@ -2,16 +2,15 @@ module Page.Result.Add.View exposing (view)
 
 import Component.Icon
 import Component.PageState as PageState
+import Component.ResultChoices as ResultChoices
 import Component.SubmitButton
 import Component.TextInput
-import Data.Outfit as Outfit exposing (Outfit)
 import Data.Race exposing (Race)
 import Data.RaceResult exposing (RaceResult)
-import Data.ResultCategory exposing (ResultCategory, activeResultCategories, categoryReadable, categoryToString)
 import Data.Rider exposing (Rider)
-import Html exposing (Html, button, div, h2, input, label, option, p, select, span, text)
-import Html.Attributes exposing (autofocus, checked, class, disabled, for, id, name, type_, value)
-import Html.Events exposing (onClick, onInput)
+import Html exposing (Html, div, h2, label, option, p, select, text)
+import Html.Attributes exposing (class, for, id, value)
+import Html.Events exposing (onInput)
 import Page.Result.Add.Model exposing (Model)
 import Page.Result.Add.Msg as Msg exposing (Msg)
 
@@ -60,39 +59,21 @@ view race resultAdd riders results =
                 }
             , div [ class "field is-horizontal" ]
                 [ div [ class "field-label" ]
-                    [ label [ class "label", for "result" ] [ text "Rider" ]
+                    [ label [ class "label", for "rider" ] [ text "Rider" ]
                     ]
                 , div [ class "field-body" ]
                     [ div [ class "field" ]
                         [ div [ class "control" ]
                             [ div [ class "select" ]
-                                [ select [ onInput Msg.Rider ]
+                                [ select [ id "rider", onInput Msg.Rider ]
                                     (option [] [] :: List.map (\item -> option [ value item.value ] [ text item.text ]) items)
                                 ]
                             ]
                         ]
                     ]
                 ]
-            , div [ class "field is-horizontal" ]
-                [ div [ class "field-label" ]
-                    [ label [ class "label", for "result" ] [ text "Category" ]
-                    ]
-                , div [ class "field-body" ]
-                    [ div [ class "field" ]
-                        [ p [ class "control" ] [ resultCategoryButtons resultAdd.category ]
-                        ]
-                    ]
-                ]
-            , div [ class "field is-horizontal" ]
-                [ div [ class "field-label" ]
-                    [ label [ class "label", for "result" ] [ text "Outfit" ]
-                    ]
-                , div [ class "field-body" ]
-                    [ div [ class "field" ]
-                        [ p [ class "control" ] [ outfitButtons ]
-                        ]
-                    ]
-                ]
+            , ResultChoices.category resultAdd.category Msg.Category
+            , ResultChoices.outfit resultAdd.outfit Msg.Outfit
             , div [ class "field is-horizontal" ]
                 [ div [ class "field-label" ] []
                 , div [ class "field-body" ]
@@ -119,44 +100,3 @@ resultExists rider race results =
             results
         )
         == 1
-
-
-resultCategoryButton : ResultCategory -> ResultCategory -> Html Msg
-resultCategoryButton category current =
-    let
-        isChecked =
-            category == current
-
-        resultCategoryName =
-            categoryToString category
-
-        resultCategoryText =
-            categoryReadable category
-    in
-    label [ class "radio", for resultCategoryName ]
-        [ input [ checked isChecked, name "resultCategory", type_ "radio", id resultCategoryName, onClick (Msg.Category category) ] []
-        , span [] [ text resultCategoryText ]
-        ]
-
-
-resultCategoryButtons : ResultCategory -> Html Msg
-resultCategoryButtons current =
-    div [] <|
-        List.map (\resultCategory -> resultCategoryButton resultCategory current) activeResultCategories
-
-
-outfitButton : String -> String -> Outfit -> Bool -> Html Msg
-outfitButton outfitName outfitLabel outfit isChecked =
-    label [ class "radio", for outfitName ]
-        [ input [ checked isChecked, name "outfit", type_ "radio", id outfitName, onClick (Msg.Outfit outfit) ] []
-        , span [] [ text outfitLabel ]
-        ]
-
-
-outfitButtons : Html Msg
-outfitButtons =
-    div []
-        [ outfitButton "wtos" "WTOS" Outfit.WTOS True
-        , outfitButton "wasp" "WASP" Outfit.WASP False
-        , outfitButton "other" "Other" Outfit.Other False
-        ]

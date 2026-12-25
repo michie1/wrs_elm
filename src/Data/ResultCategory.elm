@@ -1,4 +1,4 @@
-module Data.ResultCategory exposing (ResultCategory(..), activeResultCategories, categoryReadable, categoryToString, resultCategories, resultCategoryDecoder)
+module Data.ResultCategory exposing (ResultCategory(..), categoryReadable, categoryToString, resultCategories, resultCategoryDecoder)
 
 import Json.Decode
 
@@ -39,23 +39,6 @@ resultCategories =
     , EliteAmateurVrouwen
     , AmateursSportklasse
     , Sportklasse
-    , CatB
-    , CatC
-    , CatD
-    , Other
-    ]
-
-
-activeResultCategories : List ResultCategory
-activeResultCategories =
-    [ Amateurs
-    , Elite
-    , Klasse1
-    , Klasse2
-    , Klasse3
-    , Klasse4
-    , Klasse5
-    , CatA
     , CatB
     , CatC
     , CatD
