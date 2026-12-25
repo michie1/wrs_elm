@@ -1,4 +1,4 @@
-module Component.Icon exposing (calendar, chevron, more, pencil, people, plus, trophy)
+module Component.Icon exposing (calendar, chevron, more, pencil, people, plus, theme, trophy)
 
 import Html exposing (Html)
 import Html.Attributes exposing (attribute)
@@ -55,3 +55,8 @@ plus =
 more : Html msg
 more =
     icon "M5 12h.5 M12 12h.5 M19 12h.5"
+
+
+theme : Html msg
+theme =
+    icon "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z M12 3V21 M15 4V20 M18 6V18"

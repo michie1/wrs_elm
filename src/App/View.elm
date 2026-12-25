@@ -10,7 +10,7 @@ import Data.RaceResult exposing (RaceResult)
 import Data.Rider exposing (Rider)
 import Data.User exposing (User)
 import Html exposing (Html, a, aside, button, div, h2, img, li, p, section, span, text, ul)
-import Html.Attributes exposing (alt, class, classList, href, src, style, target)
+import Html.Attributes exposing (alt, class, classList, href, src, target)
 import Html.Events exposing (onClick)
 import Page.Race.Add.View
 import Page.Race.Details
@@ -169,13 +169,11 @@ primaryLinks page =
 sidebar : List Race -> Maybe User -> String -> App.Page.Page -> Html App.Msg.Msg
 sidebar races maybeUser wtosLoginUrl page =
     aside [ class "menu" ]
-        [ p [ class "menu-label" ]
+        [ div [ class "menu-header" ]
             [ a [ href "https://wtos.nl", target "_blank", onClick App.Msg.CloseMobileMenu ]
                 [ img
                     [ src "https://wtos.nl/wp-content/uploads/2018/07/wtos_logo.png"
                     , alt "WTOS logo"
-                    , style "max-width" "140px"
-                    , style "height" "auto"
                     ]
                     []
                 ]
@@ -195,6 +193,18 @@ sidebar races maybeUser wtosLoginUrl page =
             , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2018/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2018" ] ]
             ]
         , userUl maybeUser wtosLoginUrl
+        , p [ class "menu-label" ]
+            [ Html.node "theme-picker"
+                []
+                [ text "Theme"
+                , Icon.theme
+                , Html.select [ Html.Attributes.id "theme", Html.Attributes.attribute "aria-label" "Theme", Html.Attributes.title "Change theme" ]
+                    [ Html.option [ Html.Attributes.value "system" ] [ text "System" ]
+                    , Html.option [ Html.Attributes.value "light" ] [ text "Light" ]
+                    , Html.option [ Html.Attributes.value "dark" ] [ text "Dark" ]
+                    ]
+                ]
+            ]
         , p [ class "menu-label" ] [ a [ href "https://github.com/michie1/wrs_elm", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "GitHub" ] ]
         , p [ class "menu-label" ] [ a [ href "https://msvos.nl", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "App nodig?" ] ]
         , p [ class "menu-label" ] [ a [ href "https://msvos.nl", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "© msvos" ] ]

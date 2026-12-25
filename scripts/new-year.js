@@ -87,7 +87,9 @@ async function prepareArchive(sourceYear, targetYear) {
     fs.writeFileSync(index, archiveHtml(template, live, targetYear));
 
     fs.mkdirSync(path.join(temp, "static"), { recursive: true });
-    for (const asset of ["wrs.js", ...styles]) {
+    const assets = ["wrs.js", ...styles];
+    if (live.includes('src="/static/theme.js"')) assets.push("static/theme.js");
+    for (const asset of assets) {
       fs.writeFileSync(path.join(temp, asset), await download("/" + asset));
     }
     fs.renameSync(temp, path.join(prodDir, String(targetYear)));
@@ -127,6 +129,11 @@ function archiveHtml(template, live, year) {
     `<title>WTOS Uitslagen ${year}</title>`, "year title");
   const theme = live.match(/<html\b[^>]*\bdata-theme=["']([\w-]+)["']/i)?.[1];
   replace(/<html\b[^>]*>/i, theme && `<html data-theme="${theme}">`, "theme");
+
+  template = template.replace(/\s*<script src="static\/theme.js"><\/script>/, "");
+  if (live.includes('src="/static/theme.js"')) {
+    template = template.replace("<head>", '<head>\n    <script src="static/theme.js"></script>');
+  }
 
   const bulma = /https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/bulma\/[^"']+\.css/;
   const icons = /https:\/\/use\.fontawesome\.com\/releases\/[^"']+\.js/;

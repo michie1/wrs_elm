@@ -6,13 +6,13 @@
 
 .elm-datepicker--picker {
   position: absolute;
-  border: 1px solid #CCC;
+  border: 1px solid var(--border-light);
   z-index: 10;
-  background-color: white; }
+  background-color: var(--surface); }
 
 .elm-datepicker--picker-header,
 .elm-datepicker--weekdays {
-  background: #F2F2F2; }
+  background: var(--accent-bg); }
 
 .elm-datepicker--picker-header {
   display: flex;
@@ -49,14 +49,14 @@
   padding: 0 0.2em; }
 
 .elm-datepicker--prev {
-  border-right-color: #AAA; }
+  border-right-color: var(--muted); }
   .elm-datepicker--prev:hover {
-    border-right-color: #BBB; }
+    border-right-color: var(--primary-color); }
 
 .elm-datepicker--next {
-  border-left-color: #AAA; }
+  border-left-color: var(--muted); }
   .elm-datepicker--next:hover {
-    border-left-color: #BBB; }
+    border-left-color: var(--primary-color); }
 
 .elm-datepicker--table {
   border-spacing: 0;
@@ -68,35 +68,35 @@
     text-align: center; }
 
 .elm-datepicker--row {
-  border-top: 1px solid #F2F2F2; }
+  border-top: 1px solid var(--accent-bg); }
 
 .elm-datepicker--dow {
-  border-bottom: 1px solid #CCC;
+  border-bottom: 1px solid var(--border-light);
   cursor: default; }
 
 .elm-datepicker--day {
   cursor: pointer; }
   .elm-datepicker--day:hover {
-    background: #F2F2F2; }
+    background: var(--accent-bg); }
 
 .elm-datepicker--disabled {
   cursor: default;
-  color: #DDD; }
+  color: var(--border-dark); }
   .elm-datepicker--disabled:hover {
     background: inherit; }
 
 .elm-datepicker--picked {
-  color: white;
-  background: darkblue; }
+  color: var(--button-text);
+  background: var(--primary-color); }
   .elm-datepicker--picked:hover {
-    background: darkblue; }
+    background: var(--primary-color); }
 
 .elm-datepicker--today {
   font-weight: bold; }
 
 .elm-datepicker--other-month {
-  color: #AAA; }
+  color: var(--muted); }
   .elm-datepicker--other-month.elm-datepicker--disabled {
-    color: #EEE; }
+    color: var(--border-dark); }
   .elm-datepicker--other-month.elm-datepicker--picked {
-    color: white; }
+    color: var(--button-text); }
