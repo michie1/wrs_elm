@@ -138,7 +138,7 @@ resultsByCategory category results riders signedIn =
             div [] []
 
         _ ->
-            div []
+            div [ class "result-category" ]
                 [ h5 [ class "title is-5" ] [ text <| categoryReadable category ]
                 , div [ class "table-container" ]
                     [ table [ class "table results" ]

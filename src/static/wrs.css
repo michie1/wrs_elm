@@ -393,7 +393,7 @@ label:last-child {
 
   .title.is-2 { font-size: 1.55rem; margin-bottom: 1rem; }
   .card-content { padding: 1rem; }
-  .card, .result-heading { margin-bottom: 1rem; }
+  .card { margin-bottom: 1rem; }
   .content .details {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -525,7 +525,14 @@ body, button, input, select, textarea {
 .table-container { padding: .5rem .75rem; }
 .table { width: 100%; }
 .table th { font-size: .8rem; color: var(--text-light); }
+.result-heading { margin-block: 2rem 1.5rem; }
+.result-category ~ .result-category { margin-top: 1.75rem; }
+.result-category .title { margin-bottom: .75rem; }
+.card + .table-container { margin-top: 1.5rem; }
+.results { table-layout: fixed; overflow-wrap: anywhere; }
 .results th { white-space: nowrap; }
+.results th:nth-child(2) { width: clamp(5rem, 25%, 12rem); }
+.results th:nth-child(3) { width: 4rem; }
 .table td, .table th { border-color: var(--border-light); }
 .table td { padding-block: .8rem; }
 .list-heading {
