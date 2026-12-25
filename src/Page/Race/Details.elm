@@ -4,12 +4,13 @@ import App.Helpers exposing (formatDate)
 import App.Model
 import App.Msg
 import App.Page
+import Component.Icon
 import Data.Race exposing (Race)
 import Data.RaceResult exposing (RaceResult)
 import Data.RaceType exposing (getPointsByRaceType, raceTypeReadable)
 import Data.ResultCategory exposing (ResultCategory, categoryReadable, resultCategories)
 import Data.Rider exposing (Rider)
-import Html exposing (Html, a, button, dd, div, dl, dt, h2, h3, h5, i, span, table, tbody, td, text, th, thead, tr)
+import Html exposing (Html, a, button, dd, div, dl, dt, h2, h3, h5, span, table, tbody, td, text, th, thead, tr)
 import Html.Attributes exposing (class, href, style)
 import Html.Events exposing (onClick)
 import Page.Result.Add.Model as ResultAdd
@@ -179,7 +180,7 @@ resultRow result riders signedIn =
                 , if signedIn then
                     td []
                         [ a [ class "edit-link", Html.Attributes.attribute "aria-label" ("Edit result for " ++ rider.name), href ("/results/" ++ result.key ++ "/edit"), style "display" "block" ]
-                            [ span [ class "icon" ] [ i [ class "fas fa-pencil-alt" ] [ text "" ] ] ]
+                            [ span [ class "icon" ] [ Component.Icon.pencil ] ]
                         ]
 
                   else

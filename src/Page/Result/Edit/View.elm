@@ -1,9 +1,10 @@
 module Page.Result.Edit.View exposing (view)
 
+import Component.Icon
 import Component.SubmitButton
 import Component.TextInput
 import Data.ResultCategory exposing (ResultCategory, activeResultCategories, categoryReadable, categoryToString)
-import Html exposing (Html, button, div, h2, i, input, label, p, span, text)
+import Html exposing (Html, button, div, h2, input, label, p, span, text)
 import Html.Attributes exposing (autofocus, checked, class, disabled, for, id, name, type_, value)
 import Html.Events exposing (onClick, onInput)
 import Page.Result.Edit.Model exposing (Model)
@@ -26,7 +27,7 @@ view resultEdit =
             , value = resultEdit.result
             , onInput = Msg.Result
             , autofocus = True
-            , icon = Just "fa fa-trophy"
+            , icon = Just Component.Icon.trophy
             , isHorizontal = True
             }
         , div [ class "field is-horizontal" ]

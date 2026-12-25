@@ -131,7 +131,11 @@ function archiveHtml(template, live, year) {
   const bulma = /https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/bulma\/[^"']+\.css/;
   const icons = /https:\/\/use\.fontawesome\.com\/releases\/[^"']+\.js/;
   replace(bulma, live.match(bulma)?.[0], "Bulma stylesheet");
-  replace(icons, live.match(icons)?.[0], "Font Awesome script");
+  if (icons.test(live)) {
+    replace(icons, live.match(icons)[0], "Font Awesome script");
+  } else {
+    template = template.replace(/\s*<script\b[^>]*use\.fontawesome\.com[^>]*><\/script>/, "");
+  }
 
   for (const file of styles) {
     const href = new RegExp(`href=["']/?${file.replace(".", "\\.")}["']`);

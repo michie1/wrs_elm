@@ -18,19 +18,19 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "css-loader": "^7.1.4"
+    "css-loader": "^7.1.5"
   },
   "devDependencies": {
-    "elm": "^0.19.2-0",
+    "elm": "^0.19.3-0",
     "elm-format": "^0.8.8",
-    "elm-test": "^0.19.2-0",
+    "elm-test": "^0.19.3-0",
     "elm-test-tests": "elm-explorations/test",
-    "elm-webpack-loader": "^8.0.0",
+    "elm-webpack-loader": "^9.0.0",
     "style-loader": "^4.0.0",
     "uglify-js": "^3.19.3",
-    "webpack": "^5.106.2",
-    "webpack-cli": "^7.0.2",
-    "webpack-dev-server": "^5.2.3",
+    "webpack": "^5.114.4",
+    "webpack-cli": "^8.0.0",
+    "webpack-dev-server": "^6.4.1",
     "webpack-merge": "^6.0.1"
   }
 }

@@ -1,8 +1,8 @@
 # Installation
 
 Prerequisites:
- * Node LTS
- * Yarn LTS
+1. Node.js 24
+2. Yarn Classic
 
 Get code:
 
@@ -14,8 +14,7 @@ cd wrs_elm
 Install dependencies:
 
 ```sh
-npm install --legacy-peer-deps
-npm install -g elm
+yarn install --frozen-lockfile
 npm run make
 ```
 
@@ -36,7 +35,7 @@ Check [http://localhost:8080](http://localhost:8080)
 ## Update for new year
 
 1. Run `node scripts/new-year.js [--year <year>]`.
-   The year is the season that just ended. The script keeps the previous archive’s static data loader and downloads the deployed `wrs.js`, `wrs.css` and `elm-datepicker.css`. Each year uses its own CSS and the live page’s theme and CDN links for Bulma and Font Awesome. If a download fails, rerun the command. Once the files are ready, the script adds the year to the build and sidebar.
+   The year is the season that just ended. The script keeps the previous archive’s static data loader and downloads the deployed `wrs.js`, `wrs.css` and `elm-datepicker.css`. Each year uses its own CSS and the live page’s theme and CDN link for Bulma. If a download fails, rerun the command. Once the files are ready, the script adds the year to the build and sidebar.
 2. Export the Firebase data into the new prod folder. This always reads production settings from `prod/config.js`; local `config.js` stays unchanged:
    ```
    node scripts/export-year-data.js [--year <year>]

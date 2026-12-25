@@ -1,6 +1,6 @@
 module Component.TextInput exposing (Config, view)
 
-import Html exposing (Html, div, i, input, label, p, span, text)
+import Html exposing (Html, div, input, label, p, span, text)
 import Html.Attributes exposing (autofocus, class, for, id, type_, value)
 import Html.Events exposing (onInput)
 
@@ -11,7 +11,7 @@ type alias Config msg =
     , value : String
     , onInput : String -> msg
     , autofocus : Bool
-    , icon : Maybe String
+    , icon : Maybe (Html msg)
     , isHorizontal : Bool
     }
 
@@ -32,11 +32,11 @@ view config =
 
         inputWithIcon =
             case config.icon of
-                Just iconClass ->
+                Just icon ->
                     p [ class "control has-icons-left" ]
                         [ inputElement
                         , span [ class "icon is-small is-left" ]
-                            [ i [ class iconClass ] [] ]
+                            [ icon ]
                         ]
 
                 Nothing ->

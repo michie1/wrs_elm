@@ -4,12 +4,13 @@ import App.Helpers exposing (formatDate)
 import App.Model
 import App.Msg
 import App.Page
+import Component.Icon
 import Data.Licence exposing (licenceLabel)
 import Data.Outfit exposing (outfitToString)
 import Data.Race exposing (Race)
 import Data.RaceResult exposing (RaceResult, getPointsByResult, getPointsByResults)
 import Data.Rider exposing (Rider)
-import Html exposing (Html, a, dd, div, dl, dt, h2, i, p, span, table, tbody, td, text, th, thead, tr)
+import Html exposing (Html, a, dd, div, dl, dt, h2, p, span, table, tbody, td, text, th, thead, tr)
 import Html.Attributes exposing (class, href, style)
 import Html.Events exposing (onClick)
 import Page.Rider.Edit.Model as RiderEdit
@@ -70,7 +71,7 @@ editButton rider =
         , style "margin-left" "0.5rem"
         , onClick (App.Msg.Navigate (App.Page.RiderEdit riderEdit))
         ]
-        [ span [ class "icon" ] [ i [ class "fas fa-pencil-alt" ] [ text "" ] ] ]
+        [ span [ class "icon" ] [ Component.Icon.pencil ] ]
 
 
 info : Rider -> Int -> Bool -> Html App.Msg.Msg
