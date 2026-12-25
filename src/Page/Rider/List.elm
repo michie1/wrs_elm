@@ -15,7 +15,7 @@ view riders races results =
         [ h2 [ class "title is-2" ] [ text "Riders" ]
         , addButton
         , div [ class "table-container" ]
-            [ table [ class "table" ]
+            [ table [ class "table standings" ]
                 [ thead []
                     [ tr []
                         [ th [] [ text "Name" ]

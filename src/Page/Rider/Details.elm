@@ -63,7 +63,9 @@ editButton rider =
             }
     in
     a
-        [ href ("/riders/" ++ rider.key ++ "/edit")
+        [ class "edit-link"
+        , Html.Attributes.attribute "aria-label" "Edit rider"
+        , href ("/riders/" ++ rider.key ++ "/edit")
         , style "display" "inline-block"
         , style "margin-left" "0.5rem"
         , onClick (App.Msg.Navigate (App.Page.RiderEdit riderEdit))
@@ -76,8 +78,8 @@ info rider points signedIn =
     div [ class "card" ]
         [ div [ class "card-content" ]
             [ div [ class "content" ]
-                [ dl []
-                    [ dt [] [ text "Name" ]
+                [ dl [ class "details" ]
+                    [ dt [ class "detail-name" ] [ text "Name" ]
                     , dd [] [ text rider.name ]
                     , dt [] [ text "KNWU Licence" ]
                     , dd []
@@ -99,7 +101,7 @@ info rider points signedIn =
 resultsTable : List RaceResult -> List Race -> Html msg
 resultsTable results races =
     div [ class "table-container" ]
-        [ table [ class "table" ]
+        [ table [ class "table history" ]
             [ thead []
                 [ tr []
                     [ th [] [ text "Race" ]

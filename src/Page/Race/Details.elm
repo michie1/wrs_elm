@@ -44,7 +44,7 @@ view app raceKey races riders results =
                     [ h2 [ class "title is-2" ] [ text race.name ]
                     , info race
                     ]
-                , div []
+                , div [ class "result-heading" ]
                     [ h3 [ class "title is-3" ] [ text "Results" ]
                     , addResultButton race
                     ]
@@ -77,8 +77,8 @@ info race =
     div [ class "card" ]
         [ div [ class "card-content" ]
             [ div [ class "content" ]
-                [ dl []
-                    [ dt [] [ text "Name" ]
+                [ dl [ class "details" ]
+                    [ dt [ class "detail-name" ] [ text "Name" ]
                     , dd [] [ text race.name ]
                     , dt [] [ text "Date" ]
                     , dd [] [ text dateString ]
@@ -133,7 +133,7 @@ resultsByCategory category results riders signedIn =
             div []
                 [ h5 [ class "title is-5" ] [ text <| categoryReadable category ]
                 , div [ class "table-container" ]
-                    [ table [ class "table" ]
+                    [ table [ class "table results" ]
                         [ thead []
                             [ tr []
                                 [ th [] [ text "Rider" ]
@@ -178,7 +178,7 @@ resultRow result riders signedIn =
                 , resultTd result.result
                 , if signedIn then
                     td []
-                        [ a [ href ("/results/" ++ result.key ++ "/edit"), style "display" "block" ]
+                        [ a [ class "edit-link", Html.Attributes.attribute "aria-label" ("Edit result for " ++ rider.name), href ("/results/" ++ result.key ++ "/edit"), style "display" "block" ]
                             [ span [ class "icon" ] [ i [ class "fas fa-pencil-alt" ] [ text "" ] ] ]
                         ]
 

@@ -43,7 +43,7 @@ raceTable unsortedRaces results =
                 |> List.reverse
     in
     div [ class "table-container" ]
-        [ table [ class "table" ]
+        [ table [ class "table races" ]
             [ thead []
                 [ tr []
                     [ th [] [ text "Name" ]
@@ -56,6 +56,9 @@ raceTable unsortedRaces results =
                 (List.map
                     (\race ->
                         let
+                            participants =
+                                countParticipants race.key results
+
                             dateString =
                                 formatDate race.date
                         in
@@ -67,7 +70,16 @@ raceTable unsortedRaces results =
                                 ]
                             , td [] [ text <| dateString ]
                             , td [] [ text <| raceTypeReadable race.raceType ]
-                            , td [] [ text <| String.fromInt <| countParticipants race.key results ]
+                            , td
+                                [ Html.Attributes.attribute "data-unit"
+                                    (if participants == 1 then
+                                        "rider"
+
+                                     else
+                                        "riders"
+                                    )
+                                ]
+                                [ text <| String.fromInt participants ]
                             ]
                     )
                     races

@@ -36,8 +36,7 @@ view app =
 mainView : App -> List Race -> List Rider -> List RaceResult -> Maybe User -> String -> Html App.Msg.Msg
 mainView app races riders results maybeUser wtosLoginUrl =
     div []
-        [ mobileNavToggle app.mobileMenuOpen
-        , mobileOverlay app.mobileMenuOpen
+        [ mobileOverlay app.mobileMenuOpen
         , div [ class "columns" ]
             [ section
                 [ classList
@@ -49,7 +48,10 @@ mainView app races riders results maybeUser wtosLoginUrl =
                 ]
                 [ sidebar races maybeUser wtosLoginUrl app.mobileMenuOpen ]
             , section [ class "section", class "column", class "is-four-fifths" ]
-                [ backButton app.page
+                [ div [ class "page-nav" ]
+                    [ mobileNavToggle app.mobileMenuOpen
+                    , backButton app.page
+                    ]
                 , viewPage app races riders results
                 ]
             ]
@@ -182,6 +184,20 @@ mobileNavToggle isOpen =
             [ ( "mobile-nav-toggle", True )
             , ( "is-active", isOpen )
             ]
+        , Html.Attributes.attribute "aria-label"
+            (if isOpen then
+                "Close menu"
+
+             else
+                "Open menu"
+            )
+        , Html.Attributes.attribute "aria-expanded"
+            (if isOpen then
+                "true"
+
+             else
+                "false"
+            )
         , onClick App.Msg.ToggleMobileMenu
         ]
         [ text

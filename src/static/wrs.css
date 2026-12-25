@@ -247,297 +247,218 @@ label:last-child {
   margin-bottom: 0 !important;
 }
 
-/* Mobile-first responsive design */
-@media screen and (max-width: 768px) {
-  /* Hide sidebar on mobile, show as overlay */
-  .columns {
-    margin: 0 !important;
-  }
-  
-  .column.is-one-fifth {
-    position: fixed;
-    top: 0;
-    left: -100%;
-    width: 65% !important;
-    height: 100vh;
-    background: var(--background-white);
-    z-index: 1000;
-    transition: left 0.3s ease;
-    box-shadow: 2px 0 10px var(--shadow-light);
-    overflow-y: auto;
-    padding: 4rem 1.5rem 2rem 1.5rem;
-  }
-  
-  /* Ensure menu items are properly spaced and visible */
-  .column.is-one-fifth .menu-label,
-  .column.is-one-fifth .menu-list {
-    margin-bottom: 1rem;
-  }
-  
-  .column.is-one-fifth .menu-label a,
-  .column.is-one-fifth .menu-list a {
-    padding: 0.75rem 0.5rem;
-    display: block;
-    min-height: 44px;
-    line-height: 1.4;
-  }
-  
-  .column.is-one-fifth.is-active {
-    left: 0;
-  }
-  
-  /* Main content takes full width on mobile */
-  .column.is-four-fifths {
-    width: 100% !important;
-    padding: 1rem;
-    padding-top: 1rem;
-  }
-  
-  /* Add extra padding when back button is present and move it to avoid toggle */
-  .column.is-four-fifths .back-button {
-    margin-top: 1rem;
-    margin-left: 4.5rem;
-  }
-  
-  /* Mobile navigation toggle - position in top left corner */
-  .mobile-nav-toggle {
-    display: block !important;
-    position: fixed;
-    top: 1rem;
-    left: 1rem;
-    z-index: 1001;
-    background: var(--primary-color);
-    color: var(--background-white);
-    border: none;
-    padding: 0.75rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 1.25rem;
-    min-height: 44px;
-    min-width: 44px;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 8px var(--shadow-light);
-  }
-  
-  .mobile-nav-toggle:hover,
-  .mobile-nav-toggle:focus {
-    background: var(--primary-hover);
-    transform: scale(1.05);
-    box-shadow: 0 4px 12px var(--shadow-light);
-  }
-  
-  .mobile-nav-toggle:active {
-    transform: scale(0.95);
-  }
-  
-  /* When menu is active, move button to top-right corner of menu */
-  .mobile-nav-toggle.is-active {
-    position: fixed;
-    top: 1rem;
-    left: calc(65% - 4rem);
-    background: var(--text-light);
-    font-size: 1.5rem;
-    line-height: 1;
-    z-index: 1002;
-  }
-  
-  .mobile-nav-toggle.is-active:hover,
-  .mobile-nav-toggle.is-active:focus {
-    background: var(--text-dark);
-  }
-  
-  /* Ensure page title has space for toggle button */
-  .title.is-2 {
-    margin-left: 4rem !important;
-    margin-top: 0.5rem !important;
-  }
-  
-  /* Overlay for mobile menu */
-  .mobile-overlay {
-    display: block !important;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--shadow-dark);
-    z-index: 999;
-  }
-  
-  /* Table responsiveness */
-  .table-container {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  
-  .table {
-    min-width: 600px;
-    font-size: 0.875rem;
-  }
-  
-  .table th,
-  .table td {
-    white-space: nowrap;
-    padding: 0.5rem 0.75rem;
-  }
-  
-  /* Form responsiveness */
-  .field.is-horizontal {
-    display: block !important;
-  }
-  
-  .field.is-horizontal .field-label {
-    flex-basis: auto !important;
-    margin-bottom: 0.5rem;
-  }
-  
-  .field.is-horizontal .field-body {
-    margin-left: 0 !important;
-  }
-  
-  /* Button improvements */
-  .button {
-    min-height: 44px;
-    min-width: 44px;
-  }
-  
-  .buttons {
-    flex-wrap: wrap;
-  }
-  
-  .buttons .button {
-    margin-bottom: 0.5rem;
-  }
-  
-  /* Card improvements */
-  .card {
-    margin-bottom: 1rem;
-  }
-  
-  .card-header-title {
-    font-size: 1.125rem;
-  }
-  
-  /* Input improvements */
-  .input,
-  .textarea,
-  .select select {
-    min-height: 44px;
-  }
-  
-  /* Mobile radio buttons - identical to desktop, just larger touch targets */
-  .radio, label.radio, label {
-    min-height: 48px !important;
-    padding: 0.75rem !important;
-  }
-}
-
-/* Desktop-specific styles */
-@media screen and (min-width: 769px) {
-  .mobile-nav-toggle {
-    display: none !important;
-  }
-  
-  .mobile-overlay {
-    display: none !important;
-  }
-}
-
-/* Tablet adjustments */
-@media screen and (min-width: 769px) and (max-width: 1023px) {
-  .table {
-    font-size: 0.875rem;
-  }
-  
-  .table th,
-  .table td {
-    padding: 0.5rem;
-  }
-  
-  .card-header-title {
-    font-size: 1rem;
-  }
-}
-
-/* Utility classes for mobile */
-.is-hidden-mobile {
-  display: none !important;
-}
-
-@media screen and (min-width: 769px) {
-  .is-hidden-mobile {
-    display: block !important;
-  }
-  
-  .is-hidden-desktop {
-    display: none !important;
-  }
-}
-
-.is-hidden-desktop {
-  display: block !important;
-}
-
-/* Back button styling */
 .back-button {
-  background: var(--background-light);
-  color: var(--text-dark);
-  border: 1px solid var(--border-light);
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 0.875rem;
-  font-weight: 500;
-  min-height: 44px;
-  margin-bottom: 1rem;
-  transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-}
-
-/* Desktop back button positioning */
-@media screen and (min-width: 769px) {
-  .back-button {
-    margin-top: 0;
-  }
-}
-
-
-.back-button:hover,
-.back-button:focus {
-  background: var(--border-light);
-  border-color: var(--border-dark);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px var(--shadow-light);
-}
-
-.back-button:active {
-  transform: translateY(0);
-  box-shadow: none;
-}
-
-/* Improve touch targets */
-a, button, .button, input[type="radio"], input[type="checkbox"] {
   min-height: 44px;
-  min-width: 44px;
+  padding: .5rem 1rem;
+  margin-bottom: 1rem;
+  background: var(--background-white);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  color: var(--text-dark);
+  cursor: pointer;
 }
 
-/* Better spacing for mobile */
-@media screen and (max-width: 768px) {
-  .section {
-    padding: 1.5rem 1rem;
+.back-button:hover, .back-button:focus {
+  background: var(--background-light);
+  border-color: var(--border-dark);
+}
+
+.mobile-nav-toggle, .mobile-overlay {
+  display: none;
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  .container .columns { margin-inline: 0; }
+  .columns > .column { padding-inline: 1rem; overflow-wrap: anywhere; }
+  .menu img { width: 100%; }
+  .table { font-size: .875rem; }
+  .table th, .table td { padding: .5rem; }
+}
+
+@media (max-width: 768px) {
+  html { scroll-padding-top: 4rem; }
+  html:has(.mobile-overlay) { overflow: hidden; }
+  .container .columns { margin: 0; }
+  .column.is-four-fifths {
+    width: 100%;
+    padding: 0 1rem 2rem;
+    overflow-wrap: anywhere;
   }
-  
-  .container {
-    padding: 0 1rem;
+
+  .page-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    gap: .5rem;
+    padding: .375rem 0;
+    margin-bottom: .75rem;
+    background: white;
   }
-  
-  .title {
-    margin-bottom: 1rem;
+
+  .back-button { margin: 0; }
+  .mobile-nav-toggle {
+    display: block;
+    width: 44px;
+    height: 44px;
+    background: var(--primary-color);
+    color: white;
+    font-size: 1.25rem;
+    border-radius: 6px;
   }
-  
-  .subtitle {
-    margin-bottom: 0.75rem;
+
+  .mobile-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: var(--shadow-dark);
+    z-index: 30;
+  }
+
+  .column.is-one-fifth {
+    display: none;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(85vw, 22rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4rem 1rem 1rem;
+    background: white;
+    z-index: 31;
+  }
+
+  .column.is-one-fifth.is-active { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .column.is-one-fifth.is-active { animation: open-menu .18s ease-out; }
+  }
+  @keyframes open-menu {
+    from { transform: translateX(-100%); }
+  }
+  .mobile-overlay ~ .columns .page-nav {
+    z-index: 32;
+    pointer-events: none;
+    background: transparent;
+  }
+  .mobile-nav-toggle.is-active { pointer-events: auto; }
+  .mobile-nav-toggle.is-active + .back-button { visibility: hidden; }
+  .menu a, .edit-link {
+    display: inline-flex !important;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .menu a { width: 100%; }
+  .edit-link { position: relative; z-index: 1; justify-content: center; }
+
+  .title.is-2 { font-size: 1.55rem; margin-bottom: 1rem; }
+  .card-content { padding: 1rem; }
+  .card, .result-heading { margin-bottom: 1rem; }
+  .content .details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: .375rem 1rem;
+  }
+  .details dt { font-weight: 600; }
+  .content .details dd { margin: 0; }
+  .detail-name, .detail-name + dd { display: none; }
+  .result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  .result-heading .title { margin: 0; font-size: 1.25rem; }
+
+  .table-container { margin-top: .75rem; }
+  .table { width: 100%; font-size: .875rem; }
+  .table td, .table th { padding: .375rem; vertical-align: middle; }
+  .table tbody tr { position: relative; height: 48px; }
+  /* Stretch the primary link across the row, below any edit link. */
+  .table td:first-child a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .table td:first-child a { font-weight: 600; }
+  .standings :is(td, th):last-child,
+  .results :is(td, th):last-child { text-align: right; }
+  .standings :is(td, th):last-child { white-space: nowrap; }
+
+  /* Keep the same table data and reading order on both layouts. */
+  .races, .history, :is(.races, .history) tbody { display: block; }
+  :is(.races, .history) thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  :is(.races, .history).table tbody tr {
+    height: auto;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+    padding: .75rem 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+  :is(.races, .history) td {
+    border: 0;
+    padding: 0;
+    color: var(--text-light);
+  }
+  :is(.races, .history) td:first-child {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 1rem;
+  }
+  .races td:last-child, .history td:nth-child(3) {
+    order: 1;
+    font-weight: 600;
+  }
+  .races td:not(:first-child,:last-child),
+  .history td:not(:first-child,:nth-child(3)) { order: 3; }
+  :is(.races, .history) tr::before {
+    content: "";
+    order: 2;
+    flex-basis: 100%;
+  }
+  .races td:last-child::after { content: " " attr(data-unit); }
+  .history td:nth-child(3)::after { content: " pts"; }
+
+  .field.is-horizontal { display: block; }
+  .field-label { margin-bottom: .375rem; text-align: left; }
+  .field-label label { padding: 0; }
+  .select, .select select, .input, .elm-datepicker--input, button[type="submit"] {
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+  }
+  .select select { padding-right: 2.5rem !important; }
+  .field label.radio {
+    margin-bottom: .375rem !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: 6px;
+  }
+  .field label.radio:has(:checked) {
+    background: #edf6ff !important;
+    border-color: var(--primary-color) !important;
+  }
+  .field label.radio span { height: auto !important; }
+  .elm-datepicker--container .elm-datepicker--picker {
+    position: static;
+    max-width: 22rem;
+  }
+  .elm-datepicker--table { width: 100%; table-layout: fixed; }
+  .elm-datepicker--picker .elm-datepicker--table td { height: 44px; }
+  .elm-datepicker--prev-container, .elm-datepicker--next-container {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
   }
 }
