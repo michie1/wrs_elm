@@ -4,6 +4,7 @@ import App.Model exposing (App)
 import App.Msg
 import App.Page
 import Browser exposing (Document)
+import Component.Icon as Icon
 import Data.Race exposing (Race, getRace, lastRaces)
 import Data.RaceResult exposing (RaceResult)
 import Data.Rider exposing (Rider)
@@ -46,15 +47,13 @@ mainView app races riders results maybeUser wtosLoginUrl =
                     , ( "is-active", app.mobileMenuOpen )
                     ]
                 ]
-                [ sidebar races maybeUser wtosLoginUrl app.mobileMenuOpen ]
+                [ sidebar races maybeUser wtosLoginUrl app.page ]
             , section [ class "section", class "column", class "is-four-fifths" ]
-                [ div [ class "page-nav" ]
-                    [ mobileNavToggle app.mobileMenuOpen
-                    , backButton app.page
-                    ]
+                [ backButton app.page
                 , viewPage app races riders results
                 ]
             ]
+        , Html.nav [ class "bottom-nav" ] (primaryLinks app.page ++ [ mobileNavToggle app.mobileMenuOpen ])
         ]
 
 
@@ -129,8 +128,46 @@ spinner =
         ]
 
 
-sidebar : List Race -> Maybe User -> String -> Bool -> Html App.Msg.Msg
-sidebar races maybeUser wtosLoginUrl mobileMenuOpen =
+primaryLinks : App.Page.Page -> List (Html App.Msg.Msg)
+primaryLinks page =
+    let
+        riders =
+            case page of
+                App.Page.Riders ->
+                    True
+
+                App.Page.RiderDetails _ ->
+                    True
+
+                App.Page.RiderEdit _ ->
+                    True
+
+                App.Page.RiderAdd _ ->
+                    True
+
+                _ ->
+                    False
+
+        link active path icon label =
+            a
+                [ href path
+                , classList [ ( "nav-link", True ), ( "current", active ) ]
+                , Html.Attributes.attribute "aria-current"
+                    (if active then
+                        "location"
+
+                     else
+                        "false"
+                    )
+                , onClick App.Msg.CloseMobileMenu
+                ]
+                [ icon, text label ]
+    in
+    [ link (not riders) "/races" Icon.calendar "Races", link riders "/riders" Icon.people "Riders" ]
+
+
+sidebar : List Race -> Maybe User -> String -> App.Page.Page -> Html App.Msg.Msg
+sidebar races maybeUser wtosLoginUrl page =
     aside [ class "menu" ]
         [ p [ class "menu-label" ]
             [ a [ href "https://wtos.nl", target "_blank", onClick App.Msg.CloseMobileMenu ]
@@ -143,18 +180,21 @@ sidebar races maybeUser wtosLoginUrl mobileMenuOpen =
                     []
                 ]
             ]
-        , p [ class "menu-label" ] [ a [ href "/races", onClick App.Msg.CloseMobileMenu ] [ text "Races" ] ]
+        , Html.nav [ class "side-nav" ] (primaryLinks page)
+        , p [ class "menu-label" ] [ text "Recent races" ]
         , ul [ class "menu-list" ] (List.map raceLi <| lastRaces races)
-        , p [ class "menu-label" ] [ a [ href "/riders", onClick App.Msg.CloseMobileMenu ] [ text "Riders" ] ]
+        , Html.details [ class "archive" ]
+            [ Html.summary [] [ text "Archive" ]
+            , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2025/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2025" ] ]
+            , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2024/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2024" ] ]
+            , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2023/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2023" ] ]
+            , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2022/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2022" ] ]
+            , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2021/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2021" ] ]
+            , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2020/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2020" ] ]
+            , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2019/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2019" ] ]
+            , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2018/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2018" ] ]
+            ]
         , userUl maybeUser wtosLoginUrl
-        , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2025/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2025" ] ]
-        , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2024/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2024" ] ]
-        , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2023/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2023" ] ]
-        , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2022/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2022" ] ]
-        , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2021/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2021" ] ]
-        , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2020/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2020" ] ]
-        , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2019/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2019" ] ]
-        , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2018/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2018" ] ]
         , p [ class "menu-label" ] [ a [ href "https://github.com/michie1/wrs_elm", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "GitHub" ] ]
         , p [ class "menu-label" ] [ a [ href "https://msvos.nl", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "App nodig?" ] ]
         , p [ class "menu-label" ] [ a [ href "https://msvos.nl", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "© msvos" ] ]
@@ -200,12 +240,13 @@ mobileNavToggle isOpen =
             )
         , onClick App.Msg.ToggleMobileMenu
         ]
-        [ text
+        [ Icon.more
+        , text
             (if isOpen then
-                "×"
+                "Close"
 
              else
-                "☰"
+                "More"
             )
         ]
 

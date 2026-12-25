@@ -1,4 +1,4 @@
-module Component.Icon exposing (pencil, trophy)
+module Component.Icon exposing (calendar, chevron, more, pencil, people, plus, trophy)
 
 import Html exposing (Html)
 import Html.Attributes exposing (attribute)
@@ -30,3 +30,28 @@ icon outline =
         , attribute "aria-hidden" "true"
         ]
         [ path [ d outline ] [] ]
+
+
+calendar : Html msg
+calendar =
+    icon "M4 5H20V21H4Z M8 3V7 M16 3V7 M4 10H20 M8 14H10 M14 14H16 M8 17H10"
+
+
+people : Html msg
+people =
+    icon "M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M2 20v-1a6 5 0 0 1 12 0v1 M16 5a3 3 0 0 1 0 6 M17 14q5 1 5 6"
+
+
+chevron : Html msg
+chevron =
+    icon "M9 5L16 12 9 19"
+
+
+plus : Html msg
+plus =
+    icon "M5 12H19 M12 5V19"
+
+
+more : Html msg
+more =
+    icon "M5 12h.5 M12 12h.5 M19 12h.5"
