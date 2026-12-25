@@ -5,6 +5,7 @@ import App.Model
 import App.Msg
 import App.Page
 import Component.Icon
+import Component.PageState as PageState
 import Data.Licence exposing (licenceLabel)
 import Data.Outfit exposing (outfitToString)
 import Data.Race exposing (Race)
@@ -49,7 +50,11 @@ view app riderKey races riders results =
             div [ class "col s12" ]
                 [ h2 [ class "title is-2" ] [ text rider.name ]
                 , info rider points signedIn
-                , resultsTable riderResults races
+                , if List.isEmpty riderResults then
+                    PageState.empty Component.Icon.trophy "No results yet" "This rider hasn't recorded any results this season." []
+
+                  else
+                    resultsTable riderResults races
                 ]
 
 

@@ -5,6 +5,7 @@ import App.Model
 import App.Msg
 import App.Page
 import Component.Icon
+import Component.PageState as PageState
 import Data.Race exposing (Race)
 import Data.RaceResult exposing (RaceResult)
 import Data.RaceType exposing (getPointsByRaceType, raceTypeReadable)
@@ -45,11 +46,17 @@ view app raceKey races riders results =
                     [ h2 [ class "title is-2" ] [ text race.name ]
                     , info race
                     ]
-                , div [ class "result-heading" ]
-                    [ h3 [ class "title is-3" ] [ text "Results" ]
-                    , addResultButton race
-                    ]
-                , resultsTable raceResults riders signedIn
+                , if List.isEmpty raceResults then
+                    PageState.empty Component.Icon.trophy "No results yet" "Be the first to add a result." [ addResultButton race ]
+
+                  else
+                    div []
+                        [ div [ class "result-heading" ]
+                            [ h3 [ class "title is-3" ] [ text "Results" ]
+                            , addResultButton race
+                            ]
+                        , resultsTable raceResults riders signedIn
+                        ]
                 ]
 
 

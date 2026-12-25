@@ -1,6 +1,7 @@
 module Page.Result.Add.View exposing (view)
 
 import Component.Icon
+import Component.PageState as PageState
 import Component.SubmitButton
 import Component.TextInput
 import Data.Outfit as Outfit exposing (Outfit)
@@ -39,68 +40,75 @@ view race resultAdd riders results =
                 )
                 filteredRiders
     in
-    div []
-        [ h2 [ class "title is-2" ] [ text ("Add result for " ++ race.name) ]
-        , Component.TextInput.view
-            { id = "result"
-            , label = "Result"
-            , value = resultAdd.result
-            , onInput = Msg.Result
-            , autofocus = True
-            , icon = Just Component.Icon.trophy
-            , isHorizontal = True
-            }
-        , div [ class "field is-horizontal" ]
-            [ div [ class "field-label" ]
-                [ label [ class "label", for "result" ] [ text "Rider" ]
+    if List.isEmpty riders then
+        PageState.empty Component.Icon.people "No riders yet" "Add a rider before recording a result." [ Html.a [ Html.Attributes.href "/riders/add", class "button" ] [ text "Add rider" ] ]
+
+    else if List.isEmpty filteredRiders then
+        PageState.empty Component.Icon.trophy "All riders have a result" ("Every rider has a result for " ++ race.name ++ ".") [ Html.a [ Html.Attributes.href ("/races/" ++ race.key), class "button" ] [ text "Back to race" ] ]
+
+    else
+        div []
+            [ h2 [ class "title is-2" ] [ text ("Add result for " ++ race.name) ]
+            , Component.TextInput.view
+                { id = "result"
+                , label = "Result"
+                , value = resultAdd.result
+                , onInput = Msg.Result
+                , autofocus = True
+                , icon = Just Component.Icon.trophy
+                , isHorizontal = True
+                }
+            , div [ class "field is-horizontal" ]
+                [ div [ class "field-label" ]
+                    [ label [ class "label", for "result" ] [ text "Rider" ]
+                    ]
+                , div [ class "field-body" ]
+                    [ div [ class "field" ]
+                        [ div [ class "control" ]
+                            [ div [ class "select" ]
+                                [ select [ onInput Msg.Rider ]
+                                    (option [] [] :: List.map (\item -> option [ value item.value ] [ text item.text ]) items)
+                                ]
+                            ]
+                        ]
+                    ]
                 ]
-            , div [ class "field-body" ]
-                [ div [ class "field" ]
-                    [ div [ class "control" ]
-                        [ div [ class "select" ]
-                            [ select [ onInput Msg.Rider ]
-                                (option [] [] :: List.map (\item -> option [ value item.value ] [ text item.text ]) items)
+            , div [ class "field is-horizontal" ]
+                [ div [ class "field-label" ]
+                    [ label [ class "label", for "result" ] [ text "Category" ]
+                    ]
+                , div [ class "field-body" ]
+                    [ div [ class "field" ]
+                        [ p [ class "control" ] [ resultCategoryButtons resultAdd.category ]
+                        ]
+                    ]
+                ]
+            , div [ class "field is-horizontal" ]
+                [ div [ class "field-label" ]
+                    [ label [ class "label", for "result" ] [ text "Outfit" ]
+                    ]
+                , div [ class "field-body" ]
+                    [ div [ class "field" ]
+                        [ p [ class "control" ] [ outfitButtons ]
+                        ]
+                    ]
+                ]
+            , div [ class "field is-horizontal" ]
+                [ div [ class "field-label" ] []
+                , div [ class "field-body" ]
+                    [ div [ class "field" ]
+                        [ p [ class "control" ]
+                            [ Component.SubmitButton.view
+                                { text = "Add result"
+                                , onClick = Msg.Submit
+                                , isDisabled = submitDisabled
+                                , name = Just "action"
+                                }
                             ]
                         ]
                     ]
                 ]
             ]
-        , div [ class "field is-horizontal" ]
-            [ div [ class "field-label" ]
-                [ label [ class "label", for "result" ] [ text "Category" ]
-                ]
-            , div [ class "field-body" ]
-                [ div [ class "field" ]
-                    [ p [ class "control" ] [ resultCategoryButtons resultAdd.category ]
-                    ]
-                ]
-            ]
-        , div [ class "field is-horizontal" ]
-            [ div [ class "field-label" ]
-                [ label [ class "label", for "result" ] [ text "Outfit" ]
-                ]
-            , div [ class "field-body" ]
-                [ div [ class "field" ]
-                    [ p [ class "control" ] [ outfitButtons ]
-                    ]
-                ]
-            ]
-        , div [ class "field is-horizontal" ]
-            [ div [ class "field-label" ] []
-            , div [ class "field-body" ]
-                [ div [ class "field" ]
-                    [ p [ class "control" ]
-                        [ Component.SubmitButton.view
-                            { text = "Add result"
-                            , onClick = Msg.Submit
-                            , isDisabled = submitDisabled
-                            , name = Just "action"
-                            }
-                        ]
-                    ]
-                ]
-            ]
-        ]
 
 
 resultExists : Rider -> Race -> List RaceResult -> Bool

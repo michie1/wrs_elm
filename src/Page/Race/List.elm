@@ -3,29 +3,28 @@ module Page.Race.List exposing (view)
 import App.Helpers exposing (formatDate)
 import App.Msg
 import Component.Icon as Icon
+import Component.PageState as PageState
 import Data.Race exposing (Race)
 import Data.RaceResult exposing (RaceResult)
 import Data.RaceType exposing (raceTypeReadable)
 import DateFormat
-import Html exposing (Html, a, div, h2, span, text)
+import Html exposing (Html, a, span, text)
 import Html.Attributes exposing (attribute, class, href)
 import Time
 
 
 view : List Race -> List RaceResult -> Html App.Msg.Msg
 view races results =
-    div []
-        [ div [ class "list-heading" ]
-            [ h2 [ class "title is-2" ] [ text "Races" ]
-            , a [ href "/races/add", class "button" ] [ Icon.plus, text "Add race" ]
-            ]
-        , div [ class "entries" ]
-            (races
-                |> List.sortBy (.date >> Time.posixToMillis)
-                |> List.reverse
-                |> List.map (raceRow results)
-            )
-        ]
+    PageState.list "Races"
+        (a [ href "/races/add", class "button" ] [ Icon.plus, text "Add race" ])
+        Icon.calendar
+        "No races yet"
+        "Add the first race of the season."
+        (races
+            |> List.sortBy (.date >> Time.posixToMillis)
+            |> List.reverse
+            |> List.map (raceRow results)
+        )
 
 
 raceRow : List RaceResult -> Race -> Html msg

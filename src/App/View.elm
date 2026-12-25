@@ -5,11 +5,12 @@ import App.Msg
 import App.Page
 import Browser exposing (Document)
 import Component.Icon as Icon
+import Component.PageState as PageState
 import Data.Race exposing (Race, getRace, lastRaces)
 import Data.RaceResult exposing (RaceResult)
 import Data.Rider exposing (Rider)
 import Data.User exposing (User)
-import Html exposing (Html, a, aside, button, div, h2, img, li, p, section, span, text, ul)
+import Html exposing (Html, a, aside, button, div, img, li, p, section, span, text, ul)
 import Html.Attributes exposing (alt, class, classList, href, src, target)
 import Html.Events exposing (onClick)
 import Page.Race.Add.View
@@ -28,14 +29,14 @@ view app =
     { title = "WTOS Uitslagen"
     , body =
         [ div [ class "container" ]
-            [ loadingPage app
+            [ mainView app
             ]
         ]
     }
 
 
-mainView : App -> List Race -> List Rider -> List RaceResult -> Maybe User -> String -> Html App.Msg.Msg
-mainView app races riders results maybeUser wtosLoginUrl =
+mainView : App -> Html App.Msg.Msg
+mainView app =
     div []
         [ mobileOverlay app.mobileMenuOpen
         , div [ class "columns" ]
@@ -47,10 +48,10 @@ mainView app races riders results maybeUser wtosLoginUrl =
                     , ( "is-active", app.mobileMenuOpen )
                     ]
                 ]
-                [ sidebar races maybeUser wtosLoginUrl app.page ]
+                [ sidebar (Maybe.withDefault [] app.races) app.user app.wtosLoginUrl app.page ]
             , section [ class "section", class "column", class "is-four-fifths" ]
                 [ backButton app.page
-                , viewPage app races riders results
+                , loadingPage app
                 ]
             ]
         , Html.nav [ class "bottom-nav" ] (primaryLinks app.page ++ [ mobileNavToggle app.mobileMenuOpen ])
@@ -110,22 +111,10 @@ loadingPage : App -> Html App.Msg.Msg
 loadingPage app =
     case ( app.races, app.riders, app.results ) of
         ( Just races, Just riders, Just results ) ->
-            mainView app races riders results app.user app.wtosLoginUrl
+            viewPage app races riders results
 
         ( _, _, _ ) ->
-            div [ class "section" ]
-                [ h2 [ class "title is-2" ] [ text "Loading data" ]
-                , spinner
-                ]
-
-
-spinner : Html App.Msg.Msg
-spinner =
-    div [ class "spinner" ]
-        [ div [ class "bounce1" ] []
-        , div [ class "bounce2" ] []
-        , div [ class "bounce3" ] []
-        ]
+            PageState.loading app.page
 
 
 primaryLinks : App.Page.Page -> List (Html App.Msg.Msg)
@@ -179,8 +168,11 @@ sidebar races maybeUser wtosLoginUrl page =
                 ]
             ]
         , Html.nav [ class "side-nav" ] (primaryLinks page)
-        , p [ class "menu-label" ] [ text "Recent races" ]
-        , ul [ class "menu-list" ] (List.map raceLi <| lastRaces races)
+        , if List.isEmpty races then
+            text ""
+
+          else
+            div [] [ p [ class "menu-label" ] [ text "Recent races" ], ul [ class "menu-list" ] (List.map raceLi <| lastRaces races) ]
         , Html.details [ class "archive" ]
             [ Html.summary [] [ text "Archive" ]
             , p [ class "menu-label" ] [ a [ href "https://uitslagen.wtos.nl/2025/", target "_blank", onClick App.Msg.CloseMobileMenu ] [ text "Uitslagen 2025" ] ]

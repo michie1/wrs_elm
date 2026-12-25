@@ -2,11 +2,12 @@ module Page.Rider.List exposing (view)
 
 import App.Msg
 import Component.Icon as Icon
+import Component.PageState as PageState
 import Data.Licence exposing (licenceLabel)
 import Data.Race exposing (Race)
 import Data.RaceResult exposing (RaceResult)
 import Data.Rider exposing (Rider, getPointsByRiderId)
-import Html exposing (Html, a, div, h2, span, text)
+import Html exposing (Html, a, span, text)
 import Html.Attributes exposing (attribute, class, href)
 
 
@@ -36,18 +37,16 @@ view riders races results =
             , riderRow rank rider points :: rows
             )
     in
-    div []
-        [ div [ class "list-heading" ]
-            [ h2 [ class "title is-2" ] [ text "Riders" ]
-            , a [ href "/riders/add", class "button" ] [ Icon.plus, text "Add rider" ]
-            ]
-        , div [ class "entries" ]
-            (standings
-                |> List.foldl addRow ( { position = 0, rank = 0, points = Nothing }, [] )
-                |> Tuple.second
-                |> List.reverse
-            )
-        ]
+    PageState.list "Riders"
+        (a [ href "/riders/add", class "button" ] [ Icon.plus, text "Add rider" ])
+        Icon.people
+        "No riders yet"
+        "Add a rider to start recording results."
+        (standings
+            |> List.foldl addRow ( { position = 0, rank = 0, points = Nothing }, [] )
+            |> Tuple.second
+            |> List.reverse
+        )
 
 
 riderRow : Int -> Rider -> Int -> Html msg
