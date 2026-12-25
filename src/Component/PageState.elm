@@ -1,8 +1,8 @@
 module Component.PageState exposing (empty, list, loading)
 
 import App.Page exposing (Page(..))
-import Html exposing (Html, div, h2, h3, p, span, text)
-import Html.Attributes exposing (attribute, class)
+import Html exposing (Html, div, h2, h3, img, p, span, text)
+import Html.Attributes exposing (alt, attribute, class, height, src, width)
 
 
 empty : Html msg -> String -> String -> List (Html msg) -> Html msg
@@ -70,7 +70,10 @@ loading page =
                 _ ->
                     block "heading" :: List.repeat 4 (div [ class "field" ] [ block "caption", block "input-box" ])
     in
-    div [ attribute "role" "status" ]
-        [ span [ class "is-sr-only" ] [ text "Loading data" ]
-        , div [ class "skeleton", attribute "aria-hidden" "true" ] content
+    div [ class "loading-page", attribute "role" "status" ]
+        [ div [ class "skeleton", attribute "aria-hidden" "true" ] content
+        , div [ class "loading-ride" ]
+            [ img [ src "/static/cycling.svg", alt "", width 520, height 248 ] []
+            , text "Loading results…"
+            ]
         ]

@@ -32,6 +32,8 @@ npm run test
 
 Check [http://localhost:8080](http://localhost:8080)
 
+To preview the cycling animation, open [the local loading screen](http://localhost:8080/races?preview=loading). This keeps the app in its loading state without connecting to Firebase.
+
 ## Update for new year
 
 1. Run `node scripts/new-year.js [--year <year>]`.

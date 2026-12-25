@@ -1,0 +1,386 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 520 248" fill="none">
+  <title>Road cyclist riding past a Dutch windmill and canal houses</title>
+  <style>
+    :root {
+      --sky: #cdeaff; --horizon: #f0f9ff; --cloud: #fff;
+      --haze: #bfddef; --distant: #93c1dc; --town: #71a5c5; --trim: #5487a7;
+      --window: #e5f6ff; --bank: #91cfc2; --grass: #54aea4;
+      --canal: #b7e5ef; --ripple: #f4ffff; --road: #c3d5e5; --shadow: #65829d;
+      --rubber: #12233d; --spoke: #718799; --air: #659fcd;
+    }
+    .night { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --sky: #1c3e69; --horizon: #34547b; --cloud: #3a5b84;
+        --haze: #2a4669; --distant: #203d60; --town: #182f4b; --trim: #10233d;
+        --window: #fcd990; --bank: #236364; --grass: #174850;
+        --canal: #285074; --ripple: #5987a8; --road: #415975; --shadow: #050f21;
+        --rubber: #091528; --spoke: #97b6d0; --air: #7fb9ed;
+      }
+      .day { display: none; }
+      .night { display: inline; }
+    }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @keyframes breeze { to { transform: translateX(-600px); } }
+    @keyframes water { to { transform: translateX(-280px); } }
+    @keyframes verge { to { transform: translateX(-400px); } }
+    @keyframes asphalt { to { transform: translateX(-276.46px); } }
+    @keyframes breathe { 50% { transform: rotate(1.3deg); } }
+    @keyframes head { 50% { transform: translateY(1.2px); } }
+    @keyframes slip { 50% { transform: translateX(-7px); opacity: .35; } }
+    .sails { animation: turn 12s linear infinite reverse; }
+    .clouds { animation: breeze 55s linear infinite; }
+    .water { animation: water 4s linear infinite; }
+    .verge { animation: verge 1.8s linear infinite; }
+    .road { animation: asphalt .5s linear infinite; }
+    .wheel { animation: turn .5s linear infinite; }
+    .back { transform-origin: 220px 86px; animation: breathe .4s ease-in-out infinite; }
+    .helmet { animation: head .8s ease-in-out infinite; }
+    .air { animation: slip .8s ease-in-out infinite; }
+    /* A 22-unit crank and two 57-unit leg segments. Angles sampled every 15 degrees
+       keep the ankle 14 units behind and 12 above the pedal throughout each stroke. */
+    @keyframes thigh {
+      0% { transform: rotate(34.06deg); }
+      4.17% { transform: rotate(40.64deg); }
+      8.33% { transform: rotate(47.71deg); }
+      12.5% { transform: rotate(54.84deg); }
+      16.67% { transform: rotate(61.44deg); }
+      20.83% { transform: rotate(66.53deg); }
+      25% { transform: rotate(69.10deg); }
+      29.17% { transform: rotate(69.25deg); }
+      33.33% { transform: rotate(67.86deg); }
+      37.5% { transform: rotate(65.59deg); }
+      41.67% { transform: rotate(62.70deg); }
+      45.83% { transform: rotate(59.27deg); }
+      50% { transform: rotate(55.30deg); }
+      54.17% { transform: rotate(50.73deg); }
+      58.33% { transform: rotate(45.57deg); }
+      62.5% { transform: rotate(39.90deg); }
+      66.67% { transform: rotate(33.97deg); }
+      70.83% { transform: rotate(28.30deg); }
+      75% { transform: rotate(23.62deg); }
+      79.17% { transform: rotate(20.58deg); }
+      83.33% { transform: rotate(19.61deg); }
+      87.5% { transform: rotate(20.74deg); }
+      91.67% { transform: rotate(23.75deg); }
+      95.83% { transform: rotate(28.31deg); }
+      100% { transform: rotate(34.06deg); }
+    }
+    @keyframes shin {
+      0% { transform: rotate(66.27deg); }
+      4.17% { transform: rotate(56.41deg); }
+      8.33% { transform: rotate(46.63deg); }
+      12.5% { transform: rotate(37.44deg); }
+      16.67% { transform: rotate(29.81deg); }
+      20.83% { transform: rotate(25.48deg); }
+      25% { transform: rotate(26.27deg); }
+      29.17% { transform: rotate(31.77deg); }
+      33.33% { transform: rotate(39.99deg); }
+      37.5% { transform: rotate(49.43deg); }
+      41.67% { transform: rotate(59.28deg); }
+      45.83% { transform: rotate(69.09deg); }
+      50% { transform: rotate(78.50deg); }
+      54.17% { transform: rotate(87.22deg); }
+      58.33% { transform: rotate(94.88deg); }
+      62.5% { transform: rotate(101.09deg); }
+      66.67% { transform: rotate(105.42deg); }
+      70.83% { transform: rotate(107.52deg); }
+      75% { transform: rotate(107.16deg); }
+      79.17% { transform: rotate(104.38deg); }
+      83.33% { transform: rotate(99.46deg); }
+      87.5% { transform: rotate(92.79deg); }
+      91.67% { transform: rotate(84.79deg); }
+      95.83% { transform: rotate(75.83deg); }
+      100% { transform: rotate(66.27deg); }
+    }
+    .near { --phase: -.13s; }
+    .far { --phase: -.53s; }
+    .thigh, .shin, .crank, .shoe { animation: turn .8s linear var(--phase) infinite; }
+    .thigh { animation-name: thigh; }
+    .shin { animation-name: shin; }
+    .shoe { animation-direction: reverse; }
+    /* Embedded SVGs do not always inherit the page's motion preference. */
+    :target g { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      g { animation-play-state: paused !important; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="var(--sky)"/>
+      <stop offset="1" stop-color="var(--horizon)"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".13" stop-color="white"/>
+      <stop offset=".87" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fade"><rect width="520" height="248" fill="url(#edge)"/></mask>
+    <linearGradient id="jersey" x1="0" y1="0" x2=".45" y2="1">
+      <stop stop-color="#599ddd"/>
+      <stop offset=".52" stop-color="#4389c7"/>
+      <stop offset="1" stop-color="#27669f"/>
+    </linearGradient>
+    <g id="wtos" stroke="white" stroke-width="2" stroke-linejoin="round">
+      <path d="M0 0L1.5 7L4 2L6 7L8 0M9 0H16M12.5 1.5V8"/>
+      <rect x="17" width="6" height="7" rx="2"/>
+      <path d="M31 0H27Q25 0 25 1.8T27 3.5H29Q31 3.5 31 5.3T29 7H25"/>
+    </g>
+    <g id="cloud" fill="var(--cloud)">
+      <path d="M0 0Q3-7 12-6C15-18 33-18 38-9Q50-11 55-4Q65-4 68 0Z"/>
+      <path d="M50 5h23" stroke="var(--cloud)" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="cloud-band">
+      <use href="#cloud" transform="translate(24 84) scale(.8)"/>
+      <use href="#cloud" transform="translate(167 46) scale(.56)"/>
+      <use href="#cloud" transform="translate(352 73) scale(1.15)"/>
+      <use href="#cloud" transform="translate(487 108) scale(.7)"/>
+    </g>
+    <g id="sail">
+      <path d="M0 0V-49" stroke="var(--trim)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M0-48H7L5-13H0Z" fill="var(--town)"/>
+      <path d="M0-45H7M0-39H6.5M0-33H6M0-27H6M0-21H5M0-15H5" stroke="var(--trim)" stroke-width="1"/>
+    </g>
+    <g id="trees">
+      <path d="M0 0v-12m10 12v-9m11 9v-14" stroke="var(--trim)" stroke-width="2"/>
+      <g fill="var(--town)">
+        <ellipse cy="-23" rx="4.6" ry="17"/>
+        <ellipse cx="10" cy="-17" rx="4" ry="13"/>
+        <ellipse cx="21" cy="-26" rx="5" ry="20"/>
+      </g>
+    </g>
+    <g id="house">
+      <path d="M0 0v-24h3v-4h3v-4h6v4h3v4h3V0" fill="currentColor"/>
+      <path d="M5-5v-6m8 6v-6m-8-4v-5m8 5v-5" stroke="var(--window)" stroke-width="3"/>
+    </g>
+    <g id="ripples" stroke="var(--ripple)" stroke-width="2" stroke-linecap="round">
+      <path d="M0 0h30m9 0h5m42 3h47m8 0h13m40-4h32m10 0h8M23 7h66m105 0h8m10 0h45"/>
+    </g>
+    <g id="grass">
+      <path d="M0 0h400v7H0zM40 1l-9-6 10 3-2-6 8 9m6 0 4-5 1 5m147-1-8-4 10 2 5-7 1 6 7-2-7 6M313 0l-5-5 8 3 2-3 5 6" fill="var(--grass)"/>
+      <path d="M24 3h88m28 0h14m37 0h44m40 0h12m60 0h24" stroke="var(--bank)" stroke-width="2"/>
+    </g>
+    <g id="spokes" stroke="var(--spoke)" stroke-width="1">
+      <path d="M0-36V36M-36 0H36M-25.46-25.46l50.92 50.92m0-50.92-50.92 50.92"/>
+    </g>
+    <g id="rim">
+      <circle r="40" stroke="var(--rubber)" stroke-width="8"/>
+      <circle r="35.6" stroke="#354d69" stroke-width="1.6"/>
+      <circle r="43.6" stroke="var(--spoke)" stroke-width=".8"/>
+    </g>
+    <g id="spin">
+      <g opacity=".65"><use href="#spokes"/><use href="#spokes" transform="rotate(22.5)"/></g>
+      <circle r="40" stroke="#7f9bbb" stroke-width="1.6" stroke-dasharray="14 3 4 104.66"/>
+      <circle r="5" fill="#31465c" stroke="#acc1ce" stroke-width="1.5"/>
+    </g>
+    <!-- Thigh and calf run along the local x axis from the hip and knee. -->
+    <g id="shorts">
+      <path d="M31-10C42-10 48-6 56-6Q66-6 63 4Q62 8 55 7L31 9Z" fill="var(--skin)"/>
+      <path d="M-9-8Q-4-16 13-14L42-10L40 9Q14 15 0 13Q-18 10-9-8" fill="var(--bib)"/>
+      <path d="M-8-7Q-2-2 2-11L37-8M-5 8Q3 4 11 7L35 6" stroke="var(--seam)" stroke-width=".9"/>
+      <path d="M37-10.7L42-10L40 9L35 10Z" fill="var(--stripe)"/>
+      <path d="M35-10L33 10" stroke="var(--seam)" stroke-width=".8"/>
+    </g>
+    <g id="tu-delft" transform="translate(-2 -4) scale(.9)" stroke="var(--white)">
+        <path d="M0 0H7M3.5 0V7M9-1V4Q9 7 12 7T15 4V-1" stroke-width="2.1"/>
+        <path d="M1-2Q-1-5 4-7L3-5L8-7L5-4L6-4L3-2Z" fill="var(--white)" stroke="none"/>
+        <path d="M18 0H20Q23 0 23 3.5T20 7H18ZM29 6Q25 9 25 4.5Q25 2 27 2T29 4.5H25M31-1V7M34 7V1Q34-1 36-1M33 2H36M38 0V6Q38 7 40 7M37 2H40" stroke-width="1.25" transform="translate(2 0) scale(.9 1)"/>
+    </g>
+    <g id="calf">
+      <path d="M0-6Q10-6 21-4L57-3V4L38 6Q24 12 13 9L0 7Q-8 6-6 0Q-5-6 0-6" fill="var(--skin)"/>
+      <path d="M28-5L57-4Q63 1 57 5L29 10Z" fill="var(--white)"/>
+      <path d="M32-5L33 9M36-4L37 8" stroke="var(--stripe)" stroke-width="2"/>
+    </g>
+    <g id="cleat">
+      <path d="M-19-14Q-14-10-10-14L-3-10L9-6Q13-5 11-2L7 0H-5L-18-5Q-22-7-19-14" fill="var(--white)" stroke="var(--bib)" stroke-width="1.2"/>
+      <path d="M-18-5L-4 0H9M-5 1H5" stroke="#142b44" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M-6-10L-9-6M-2-8L-5-4" stroke="var(--stripe)" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <g mask="url(#fade)">
+    <!-- Distant skyline -->
+    <path d="M0 163C60 86 103 31 189 24C252 17 269 0 339 12C420 26 476 97 520 163V205H0Z" fill="url(#sky)"/>
+    <circle class="day" cx="153" cy="69" r="22" fill="#ffcf62"/>
+    <g class="night" fill="#fff0bd">
+      <path d="M158 47A22 22 0 1 0 175 78A23 23 0 0 1 158 47"/>
+      <path d="M202 53l2 5 5 2-5 1-2 6-1-6-5-1 5-2ZM382 57l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+      <circle cx="191" cy="39" r="1.6"/><circle cx="244" cy="36" r="1.3"/><circle cx="355" cy="35" r="1.6"/><circle cx="119" cy="74" r="1.3"/>
+    </g>
+    <g class="clouds" opacity=".8"><use href="#cloud-band"/><use href="#cloud-band" x="600"/></g>
+    <path d="M0 158q60-22 135-7t121-1q45-13 122-6t142-2v36H0Z" fill="var(--haze)"/>
+    <path d="M0 161q80-12 144-3t161-4q78-3 215 4v19H0Z" fill="var(--distant)"/>
+    <g stroke="var(--trim)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M349 91q5-1 8 3 1-5 7-7m4-8q3 0 5 3 2-4 6-5"/>
+    </g>
+    <use href="#trees" transform="translate(39 164) scale(.75)"/>
+    <use href="#trees" transform="translate(125 166) scale(.72)"/>
+    <use href="#trees" transform="translate(360 164) scale(.85)"/>
+    <use href="#trees" transform="translate(480 167) scale(.8)"/>
+    <!-- Windmill -->
+    <g transform="translate(91 109)">
+      <path d="M-17 58L-9 4H9L17 58Z" fill="var(--town)"/>
+      <path d="M0 4H9L17 58H5Z" fill="var(--trim)"/>
+      <path d="M-12 5L-8-4L0-10L8-4L12 5Z" fill="var(--trim)"/>
+      <path d="M-14 40H14M-10 11H10" stroke="var(--haze)" stroke-width="3"/>
+      <path d="M-6 21v6m4 20v10" stroke="var(--window)" stroke-width="4"/>
+      <g transform="rotate(32)">
+        <g class="sails"><use href="#sail"/><use href="#sail" transform="rotate(90)"/><use href="#sail" transform="rotate(180)"/><use href="#sail" transform="rotate(270)"/></g>
+      </g>
+      <circle r="4" fill="var(--trim)" stroke="var(--horizon)" stroke-width="1.5"/>
+    </g>
+    <!-- Delft rooftops -->
+    <g transform="translate(423 165)">
+      <path d="M-9 0V-46H-6V-64H6V-46H9V0Z" fill="var(--town)"/>
+      <path d="M-8-63L-3-71L0-94L3-71L8-63ZM-10-46H10V-42H-10Z" fill="var(--trim)"/>
+      <path d="M-4-35v8m8-8v8" stroke="var(--window)" stroke-width="2"/>
+      <circle cy="-54" r="3.5" fill="var(--window)"/>
+      <use href="#house" x="-33" color="var(--trim)"/>
+      <use href="#house" transform="translate(-16 0) scale(.9)" color="var(--distant)"/>
+      <use href="#house" transform="translate(4 0) scale(1.2)" color="var(--trim)"/>
+      <use href="#house" x="27" color="var(--town)"/>
+      <use href="#house" transform="translate(46 0) scale(.76)" color="var(--trim)"/>
+    </g>
+    <path fill="var(--bank)" d="M0 168Q76 154 168 166T360 166T520 167V197H0Z"/>
+    <path fill="var(--canal)" d="M0 174H520V191H0Z"/>
+    <g transform="translate(0 179)">
+      <g class="water"><use href="#ripples"/><use href="#ripples" x="280"/><use href="#ripples" x="560"/></g>
+    </g>
+    <g transform="translate(0 190)">
+      <g class="verge"><use href="#grass"/><use href="#grass" x="400"/><use href="#grass" x="800"/></g>
+    </g>
+    <path d="M0 198H520V232H0Z" fill="var(--road)" opacity=".42"/>
+    <path d="M0 198H520M0 232H520" stroke="var(--road)" stroke-width="2"/>
+    <g class="road" stroke-linecap="round">
+      <path d="M0 206h830" stroke="var(--ripple)" stroke-width="3" stroke-dasharray="50 88.23"/>
+      <path d="M0 226h830" stroke="var(--shadow)" opacity=".35" stroke-width="2" stroke-dasharray="14 78.1533"/>
+    </g>
+    <ellipse cx="263" cy="221" rx="121" ry="4" fill="var(--shadow)" opacity=".33"/>
+  </g>
+
+  <!-- Wheels and the far side of the drivetrain -->
+  <g transform="translate(195 177)">
+    <use href="#rim"/>
+    <g class="wheel"><use href="#spin"/></g>
+  </g>
+  <g transform="translate(331 177)">
+    <use href="#rim"/>
+    <g class="wheel"><use href="#spin"/></g>
+  </g>
+  <g class="far" style="--bib:#050608;--seam:#181b20;--skin:#c36e59;--stripe:#235b8c;--white:#bbcfe2">
+    <g transform="translate(220 86)">
+      <g class="thigh">
+        <use href="#shorts"/>
+        <g transform="translate(57 0)"><g class="shin"><use href="#calf"/></g></g>
+      </g>
+    </g>
+    <g transform="translate(249 186)">
+      <g class="crank">
+        <path d="M0 0H22" stroke="#1b2e44" stroke-width="5"/>
+        <g transform="translate(22 0)"><g class="shoe"><use href="#cleat"/></g></g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Carbon road frame, drop bars and bottle -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M234 130L223 97M304 125L299 106H324" stroke="#142b44" stroke-width="6"/>
+    <path d="M209 96Q218 98 239 97L246 99L237 102H215Q210 102 209 96" fill="#16293f"/>
+    <path d="M207 96L235 98" stroke="#50647e" stroke-width="2"/>
+    <path d="M321 106H335Q346 107 342 118C340 126 326 130 319 132" stroke="#192e49" stroke-width="5.5"/>
+    <path d="M338 113L342 99Q339 96 335 101L329 107Z" fill="#192e49"/>
+    <path d="M340 108Q349 115 344 126" stroke="#22364a" stroke-width="2.5"/>
+    <path d="M195 177L233 130M195 177L249 186" stroke="#137ddd" stroke-width="4.5"/>
+    <path d="M249 186L230 121L302 116L306 131Z" stroke="#095fae" stroke-width="7.5"/>
+    <path d="M249 186L306 131L301 114L231 120" stroke="#36a5f8" stroke-width="5"/>
+    <path d="M306 128L322 168L331 177" stroke="#1563b7" stroke-width="6.5"/>
+    <path d="M306 128L319 161" stroke="#5ac6fc" stroke-width="2.5"/>
+    <path d="M284 152L299 138M275 161L280 156" stroke="#effaff" stroke-width="3"/>
+    <!-- Bottle and cage parallel to the down tube -->
+    <g transform="translate(255 166) rotate(44)">
+      <path d="M7-15V1H-3" stroke="#192d47" stroke-width="2.5"/>
+      <path d="M-5 0V-16L-3-18V-22H4V-18L6-16V0Z" fill="#f3faff" stroke="#416086" stroke-width="1"/>
+      <path d="M-5-13H6V-7H-5Z" fill="#f3a43a"/>
+      <path d="M7-2L-3-6V-10" stroke="#192d47" stroke-width="1.8"/>
+      <path d="M-3-23H4" stroke="#192d47" stroke-width="3"/>
+    </g>
+    <!-- Derailleur hanger, cage and jockey wheels -->
+    <path d="M195 177L185 188L192 189" stroke="#162b40" stroke-width="3.5"/>
+    <path d="M192 189L188 195L193 202" stroke="#526982" stroke-width="2.4"/>
+    <circle cx="192" cy="189" r="3.4" fill="#354d69"/>
+    <circle cx="193" cy="202" r="3.6" fill="#354d69"/>
+    <path d="M192 189h0M193 202h0" stroke="#bbd1e2" stroke-width="2.4"/>
+    <circle cx="195" cy="177" r="6" fill="#2b445d" stroke="#8098ae" stroke-width="2"/>
+    <circle cx="195" cy="177" r="2" fill="white"/>
+    <circle cx="249" cy="186" r="11" stroke="#1e3047" stroke-width="3.5"/>
+    <!-- The chain wraps opposite sides of the lower and upper pulleys. -->
+    <path d="M195.62 169.53L249.99 174.04
+             A12 12 0 0 1 250.60 197.89L193.48 205.57
+             A3.6 3.6 0 0 1 189.82 200.31L195 190.6
+             A3.4 3.4 0 0 0 194.29 186.48L189.96 182.55
+             A7.5 7.5 0 0 1 195.62 169.53Z" stroke="var(--rubber)" stroke-width="1.8"/>
+    <g transform="translate(249 186)" class="near">
+      <g class="crank">
+        <path d="M-10 0H10M0-10V10" stroke="#344a65" stroke-width="3"/>
+        <path d="M0 0H22" stroke="#11233b" stroke-width="5"/>
+        <circle r="2" fill="#90a5bb"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Rider in club colours -->
+  <g class="back">
+    <path d="M277 55L288 86L321 103" stroke="#bc6553" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M279 48L285 69" stroke="#245d93" stroke-width="17" stroke-linecap="round"/>
+    <path d="M281 47L297 31L309 44L296 60Z" fill="#ca7457"/>
+    <path d="M208 83C212 64 236 45 259 39Q275 34 286 39L297 52Q287 65 272 70L238 91Z" fill="url(#jersey)"/>
+    <path d="M212 72Q229 44 264 38L277 37Q246 45 233 63Z" fill="#67a6de"/>
+    <path d="M223 66L239 88L272 70Q248 74 223 66Z" fill="#25659e"/>
+    <path d="M209 76L221 60L239 82L228 94Z" fill="#0a0b0e"/>
+    <path d="M220 61L239 83M231 52L247 75" stroke="#255d90" stroke-width="1"/>
+    <path d="M269 37L276 37L279 42L273 42Z" fill="white"/>
+    <path d="M258 62L264 59L272 70L266 73ZM267 58L273 55L280 65L274 69Z" fill="white"/>
+    <use href="#wtos" transform="translate(234 55.8) rotate(-25) scale(1.07 .94)"/>
+    <g class="helmet">
+      <path d="M298 32Q299 46 311 54L317 56Q320 56 322 48L326 47L324 39L321 28Z" fill="#f09b73"/>
+      <path d="M295 33L308 40L309 49L298 46L294 38Z" fill="#332b38"/>
+      <path d="M302 37L311 51L319 53" stroke="#192d46" stroke-width="2.4"/>
+      <path d="M308 38L327 34L325 42L317 43Z" fill="#142541"/>
+      <path d="M316 37L327 35L325 40L319 41Z" fill="#ff9e26"/>
+      <path d="M320 37L324 36" stroke="#ffe296" stroke-width="1.6"/>
+      <circle cx="307" cy="40" r="3" fill="#e88a65"/>
+      <path d="M286 34C285 21 295 12 309 14Q325 16 330 32L314 36L306 34L298 40L287 38Z" fill="#f8fcff" stroke="#335371" stroke-width="1.5"/>
+      <path d="M287 32L304 30L314 34L305 34L298 40L288 38Z" fill="#4389c7"/>
+      <path d="M293 24Q301 14 313 18L302 23ZM310 21Q320 20 323 27L319 27ZM290 28L304 25L297 29L290 30Z" fill="#162c46"/>
+      <path d="M309 26L317 31L301 29Z" fill="#4389c7"/>
+    </g>
+  </g>
+
+  <path d="M286 59Q290 67 294 83Q307 87 325 98L322 106Q301 101 289 96Q284 95 282 89L272 65Z" fill="#f19d76"/>
+  <path d="M283 82Q285 92 292 93L321 103L321 106L289 96Q285 95 282 89Z" fill="#d67658"/>
+  <path d="M270 55Q268 44 278 41Q287 38 290 51L295 69L277 75Z" fill="url(#jersey)"/>
+  <path d="M284 66L293 63" stroke="white" stroke-width="5"/>
+  <path d="M277 74L295 68" stroke="#225989" stroke-width="1.2"/>
+  <path d="M320 95L328 96Q338 95 338 102L335 109H329L330 105L318 105Z" fill="#192d46"/>
+  <path d="M322 96L330 97" stroke="#75c5ff" stroke-width="2.4"/>
+
+  <g class="near" style="--bib:#0a0b0e;--seam:#32353b;--skin:#f19d76;--stripe:#4389c7;--white:#f7fbff">
+    <g transform="translate(220 86)">
+      <g class="thigh">
+        <use href="#shorts"/>
+        <use href="#tu-delft"/>
+        <g transform="translate(57 0)"><g class="shin"><use href="#calf"/></g></g>
+      </g>
+    </g>
+    <g transform="translate(249 186)">
+      <g class="crank">
+        <g transform="translate(22 0)"><g class="shoe"><use href="#cleat"/></g></g>
+      </g>
+    </g>
+  </g>
+  <g class="air" stroke="var(--air)" stroke-linecap="round" stroke-width="2" opacity=".8">
+    <path d="M158 98H197M144 98H150M166 108H184M138 118H161"/>
+  </g>
+</svg>

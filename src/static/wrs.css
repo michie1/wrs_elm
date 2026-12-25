@@ -95,7 +95,44 @@ theme-picker select {
 .empty-state p { max-width: 32ch; font-size: .9rem; }
 .empty-state .button { margin-top: .5rem; }
 
-.skeleton { pointer-events: none; }
+/* Share the skeleton's footprint so the navigation stays put on slower loads. */
+.loading-page {
+  --ride-height: max(10rem, 100svh - 9rem);
+  display: grid;
+  grid-template: var(--ride-height) / minmax(0, 1fr);
+  overflow: hidden;
+  pointer-events: none;
+}
+.back-button + .loading-page { --ride-height: max(10rem, 100svh - 13rem); }
+.loading-page > * {
+  grid-area: 1 / 1;
+  animation: show-ride .18s ease-out .1s both;
+}
+.loading-page .skeleton { align-self: start; animation-direction: reverse; }
+.loading-ride {
+  place-self: center;
+  width: min(100%, 28rem);
+  color: var(--text-light);
+  font-size: .9375rem;
+  font-weight: 550;
+  text-align: center;
+}
+.loading-ride img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--ride-height) - 3rem);
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+@keyframes show-ride {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-page > * { animation-duration: 0s; }
+  .loading-ride img { content: url("/static/cycling.svg#still"); }
+}
 .placeholder {
   display: block;
   background: var(--border-light);
