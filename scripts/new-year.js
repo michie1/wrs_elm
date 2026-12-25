@@ -2,7 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const https = require("https");
+const site = "https://uitslagen.wtos.nl";
 
 const repoRoot = path.join(__dirname, "..");
 const prodDir = path.join(repoRoot, "prod");
@@ -15,9 +15,7 @@ async function main() {
   ensureYearFolderExists(sourceYear);
   ensureYearFolderMissing(targetYear);
 
-  copyYearFolder(sourceYear, targetYear);
-  updateYearIndexTitle(targetYear);
-  await refreshWrs(targetYear);
+  await prepareArchive(sourceYear, targetYear);
   updatePackageBuildScript(targetYear);
   updateSidebarLinks(targetYear);
 
@@ -77,64 +75,72 @@ function ensureYearFolderMissing(year) {
   }
 }
 
-function copyYearFolder(sourceYear, targetYear) {
-  const sourcePath = path.join(prodDir, String(sourceYear));
-  const targetPath = path.join(prodDir, String(targetYear));
+const styles = ["static/wrs.css", "static/elm-datepicker.css"];
 
-  fs.cpSync(sourcePath, targetPath, { recursive: true, errorOnExist: true });
-  console.log(`• Copied prod/${sourceYear} → prod/${targetYear}`);
+async function prepareArchive(sourceYear, targetYear) {
+  const temp = fs.mkdtempSync(path.join(prodDir, ".archive-"));
+  try {
+    fs.cpSync(path.join(prodDir, String(sourceYear)), temp, { recursive: true });
+    const index = path.join(temp, "index.html");
+    const template = fs.readFileSync(index, "utf8");
+    const live = await download("/");
+    fs.writeFileSync(index, archiveHtml(template, live, targetYear));
+
+    fs.mkdirSync(path.join(temp, "static"), { recursive: true });
+    for (const asset of ["wrs.js", ...styles]) {
+      fs.writeFileSync(path.join(temp, asset), await download("/" + asset));
+    }
+    fs.renameSync(temp, path.join(prodDir, String(targetYear)));
+  } catch (error) {
+    fs.rmSync(temp, { recursive: true, force: true });
+    throw error;
+  }
 }
 
-function updateYearIndexTitle(targetYear) {
-  const indexPath = path.join(prodDir, String(targetYear), "index.html");
-  if (!fs.existsSync(indexPath)) {
-    console.warn(`! Skipping title update; ${indexPath} missing`);
-    return;
+async function download(resource) {
+  const url = site + resource;
+  const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+  if (!response.ok) {
+    throw new Error(`Failed to download ${url} (${response.status})`);
+  }
+  const body = await response.text();
+  if (!body.trim()) {
+    throw new Error(`Empty response from ${url}`);
+  }
+  const type = response.headers.get("content-type") || "";
+  if (resource !== "/" && (/text\/html/i.test(type) || /^\s*</.test(body))) {
+    throw new Error(`Unexpected HTML from ${url}`);
+  }
+  return body;
+}
+
+function archiveHtml(template, live, year) {
+  // Keep the archive's static data loader and only sync styling from production.
+  function replace(pattern, value, label) {
+    if (!pattern.test(template) || !value) {
+      throw new Error(`Missing ${label} in archive or production HTML`);
+    }
+    template = template.replace(pattern, () => value);
   }
 
-  const contents = fs.readFileSync(indexPath, "utf8");
-  const updated = contents.replace(
-    /(<title>WTOS Uitslagen )\d{4}(<\/title>)/,
-    `$1${targetYear}$2`
-  );
+  replace(/<title>WTOS Uitslagen \d{4}<\/title>/,
+    `<title>WTOS Uitslagen ${year}</title>`, "year title");
+  const theme = live.match(/<html\b[^>]*\bdata-theme=["']([\w-]+)["']/i)?.[1];
+  replace(/<html\b[^>]*>/i, theme && `<html data-theme="${theme}">`, "theme");
 
-  if (contents === updated) {
-    console.warn(`! Title pattern not found in ${indexPath}, no change made`);
-    return;
+  const bulma = /https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/bulma\/[^"']+\.css/;
+  const icons = /https:\/\/use\.fontawesome\.com\/releases\/[^"']+\.js/;
+  replace(bulma, live.match(bulma)?.[0], "Bulma stylesheet");
+  replace(icons, live.match(icons)?.[0], "Font Awesome script");
+
+  for (const file of styles) {
+    const href = new RegExp(`href=["']/?${file.replace(".", "\\.")}["']`);
+    if (!href.test(live)) {
+      throw new Error(`Missing ${file} in production HTML`);
+    }
+    replace(href, `href="${file}"`, file);
   }
-
-  fs.writeFileSync(indexPath, updated);
-  console.log(`• Updated title in prod/${targetYear}/index.html`);
-}
-
-async function refreshWrs(targetYear) {
-  const destination = path.join(prodDir, String(targetYear), "wrs.js");
-  await downloadFile("https://uitslagen.wtos.nl/wrs.js", destination);
-  console.log(`• Downloaded latest wrs.js for ${targetYear}`);
-}
-
-function downloadFile(url, destination) {
-  return new Promise((resolve, reject) => {
-    const file = fs.createWriteStream(destination);
-    https
-      .get(url, (response) => {
-        if (response.statusCode !== 200) {
-          file.close(() => {
-            fs.rmSync(destination, { force: true });
-            reject(new Error(`Failed to download ${url} (${response.statusCode})`));
-          });
-          response.resume();
-          return;
-        }
-
-        response.pipe(file);
-        file.on("finish", () => file.close(resolve));
-      })
-      .on("error", (error) => {
-        file.close(() => fs.rmSync(destination, { force: true }));
-        reject(error);
-      });
-  });
+  return template;
 }
 
 function updatePackageBuildScript(targetYear) {
