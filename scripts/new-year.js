@@ -3,7 +3,6 @@
 const fs = require("fs");
 const path = require("path");
 const https = require("https");
-const vm = require("vm");
 
 const repoRoot = path.join(__dirname, "..");
 const prodDir = path.join(repoRoot, "prod");
@@ -19,7 +18,6 @@ async function main() {
   copyYearFolder(sourceYear, targetYear);
   updateYearIndexTitle(targetYear);
   await refreshWrs(targetYear);
-  syncRootConfigWithProd();
   updatePackageBuildScript(targetYear);
   updateSidebarLinks(targetYear);
 
@@ -137,35 +135,6 @@ function downloadFile(url, destination) {
         reject(error);
       });
   });
-}
-
-function syncRootConfigWithProd() {
-  const prodConfigPath = path.join(prodDir, "config.js");
-  const rootConfigPath = path.join(repoRoot, "config.js");
-  const backupPath = path.join(repoRoot, ".config.dev.backup.js");
-
-  const prodConfig = extractProdConfig(prodConfigPath);
-  const currentConfig = fs.readFileSync(rootConfigPath, "utf8");
-  if (!fs.existsSync(backupPath)) {
-    fs.writeFileSync(backupPath, currentConfig);
-    console.log("• Backed up existing config.js to .config.dev.backup.js");
-  }
-
-  const newContents =
-    "module.exports = " + JSON.stringify(prodConfig, null, 2) + ";\n";
-  fs.writeFileSync(rootConfigPath, newContents);
-  console.log("• Updated config.js to use production credentials");
-}
-
-function extractProdConfig(prodConfigPath) {
-  const contents = fs.readFileSync(prodConfigPath, "utf8");
-  const sandbox = {};
-  vm.createContext(sandbox);
-  vm.runInContext(contents + "\nglobalThis.__CONFIG__ = config;", sandbox);
-  if (!sandbox.__CONFIG__) {
-    throw new Error(`Unable to read config from ${prodConfigPath}`);
-  }
-  return sandbox.__CONFIG__;
 }
 
 function updatePackageBuildScript(targetYear) {

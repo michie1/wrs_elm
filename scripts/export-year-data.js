@@ -2,6 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const vm = require("vm");
 
 const repoRoot = path.join(__dirname, "..");
 const prodDir = path.join(repoRoot, "prod");
@@ -75,14 +76,20 @@ function parseYear(value) {
 }
 
 function loadConfig() {
-  const configPath = path.join(repoRoot, "config.js");
-  delete require.cache[require.resolve(configPath)];
-  // eslint-disable-next-line import/no-dynamic-require, global-require
-  const config = require(configPath);
-  if (!config.databaseURL) {
-    throw new Error("config.js missing databaseURL");
+  const configPath = path.join(prodDir, "config.js");
+  try {
+    const contents = fs.readFileSync(configPath, "utf8");
+    const sandbox = {};
+    vm.createContext(sandbox);
+    vm.runInContext(contents + "\nglobalThis.__CONFIG__ = config;", sandbox);
+    const config = sandbox.__CONFIG__;
+    if (typeof config?.databaseURL !== "string" || !config.databaseURL.trim()) {
+      throw new Error("databaseURL must be a non-empty string");
+    }
+    return config;
+  } catch (error) {
+    throw new Error(`Unable to load prod/config.js: ${error.message}`);
   }
-  return config;
 }
 
 function normalizeDatabaseUrl(url) {

@@ -36,13 +36,12 @@ Check [http://localhost:8080](http://localhost:8080)
 ## Update for new year
 
 1. Run `node scripts/new-year.js [--year <year>]`.
-   - Copies the last archived prod folder, updates the year specific `index.html`, downloads the latest `wrs.js`, switches `config.js` to the production credentials (a backup is stored in `.config.dev.backup.js`), extends the `package.json` build script and inserts the new link into the Elm sidebar.
-2. Export the Firebase data into the new prod folder:
+   - Copies the last archived prod folder, updates the year specific `index.html`, downloads the latest `wrs.js`, extends the `package.json` build script and inserts the new link into the Elm sidebar.
+2. Export the Firebase data into the new prod folder. This always reads production settings from `prod/config.js`; local `config.js` stays unchanged:
    ```
    node scripts/export-year-data.js [--year <year>]
    ```
-3. Restore your local dev credentials by copying `.config.dev.backup.js` back to `config.js`.
-4. `npm run build`.
-5. Commit & push.
-6. Export [firebase](https://console.firebase.google.com/u/0/project/cycling-results/database/cycling-results/data) database as backup. Clear the firebase database.
-7. Add a test rider, race & result. Verify if it works. Clear those test rows when real data is created.
+3. `npm run build`.
+4. Commit & push.
+5. Export [firebase](https://console.firebase.google.com/u/0/project/cycling-results/database/cycling-results/data) database as backup. Clear the firebase database.
+6. Add a test rider, race & result. Verify if it works. Clear those test rows when real data is created.
