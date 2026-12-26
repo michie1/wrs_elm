@@ -32,13 +32,13 @@ update msg app =
         Msg.Outside infoForElm ->
             case infoForElm of
                 App.OutsideInfo.RidersLoaded riders ->
-                    ( { app | riders = Just riders }, Cmd.none )
+                    ( App.Model.validateResultRider { app | riders = Just riders }, Cmd.none )
 
                 App.OutsideInfo.RacesLoaded races ->
                     ( { app | races = Just races }, Cmd.none )
 
                 App.OutsideInfo.ResultsLoaded results ->
-                    ( { app | results = Just results }, Cmd.none )
+                    ( App.Model.validateResultRider { app | results = Just results }, Cmd.none )
 
                 App.OutsideInfo.RaceAdded key ->
                     ( app, App.Helpers.navigate app.navKey <| App.Page.RaceDetails key )
@@ -49,8 +49,8 @@ update msg app =
                 App.OutsideInfo.RiderEdited key ->
                     ( app, App.Helpers.navigate app.navKey <| App.Page.RiderDetails key )
 
-                App.OutsideInfo.ResultAdded raceKey ->
-                    ( app, App.Helpers.navigate app.navKey <| App.Page.RaceDetails raceKey )
+                App.OutsideInfo.ResultAdded raceKey riderKey ->
+                    ( { app | lastRiderKey = Just riderKey }, App.Helpers.navigate app.navKey <| App.Page.RaceDetails raceKey )
 
                 App.OutsideInfo.ResultEdited raceKey ->
                     ( app, App.Helpers.navigate app.navKey <| App.Page.RaceDetails raceKey )

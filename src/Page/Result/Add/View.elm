@@ -9,9 +9,9 @@ import Data.Race exposing (Race)
 import Data.RaceResult exposing (RaceResult)
 import Data.Rider exposing (Rider)
 import Html exposing (Html, div, h2, label, option, p, select, text)
-import Html.Attributes exposing (class, for, id, value)
+import Html.Attributes exposing (class, for, id, selected, value)
 import Html.Events exposing (onInput)
-import Page.Result.Add.Model exposing (Model)
+import Page.Result.Add.Model exposing (Model, isEligible)
 import Page.Result.Add.Msg as Msg exposing (Msg)
 
 
@@ -26,18 +26,10 @@ view race resultAdd riders results =
                 == Nothing
 
         filteredRiders =
-            List.filter
-                (\rider -> not <| resultExists rider race results)
-                riders
+            List.filter (isEligible race.key results) riders
 
-        items =
-            List.map
-                (\rider ->
-                    { text = rider.name
-                    , value = rider.key
-                    }
-                )
-                filteredRiders
+        riderOption rider =
+            option [ value rider.key, selected (resultAdd.riderKey == Just rider.key) ] [ text rider.name ]
     in
     if List.isEmpty riders then
         PageState.empty Component.Icon.people "No riders yet" "Add a rider before recording a result." [ Html.a [ Html.Attributes.href "/riders/add", class "button" ] [ text "Add rider" ] ]
@@ -66,7 +58,7 @@ view race resultAdd riders results =
                         [ div [ class "control" ]
                             [ div [ class "select" ]
                                 [ select [ id "rider", onInput Msg.Rider ]
-                                    (option [] [] :: List.map (\item -> option [ value item.value ] [ text item.text ]) items)
+                                    (option [ value "", selected (resultAdd.riderKey == Nothing) ] [] :: List.map riderOption filteredRiders)
                                 ]
                             ]
                         ]
@@ -90,13 +82,3 @@ view race resultAdd riders results =
                     ]
                 ]
             ]
-
-
-resultExists : Rider -> Race -> List RaceResult -> Bool
-resultExists rider race results =
-    List.length
-        (List.filter
-            (\result -> race.key == result.raceKey && rider.key == result.riderKey)
-            results
-        )
-        == 1

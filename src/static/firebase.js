@@ -17,9 +17,17 @@ export async function start(Elm, config) {
   const firebase = initializeApp(config);
   const auth = getAuth(firebase);
   const db = getDatabase(firebase);
+  const storageKey = "wrs.lastRider." + config.projectId;
+  let lastRiderKey = null;
+  try {
+    lastRiderKey = localStorage.getItem(storageKey);
+  } catch {
+    // The form still works when browser storage is blocked.
+  }
+
   const app = Elm.Main.init({
     node: document.getElementById("main"),
-    flags: { wtosLoginUrl: config.wtosLoginUrl }
+    flags: { wtosLoginUrl: config.wtosLoginUrl, lastRiderKey }
   });
   const send = (tag, data) => app.ports.infoForElm.send({ tag, data });
 
@@ -85,6 +93,11 @@ export async function start(Elm, config) {
       }
       case "ResultAdd": {
         const result = await push(ref(db, "results"), data);
+        try {
+          localStorage.setItem(storageKey, data.riderKey);
+        } catch {
+          // Elm still remembers the rider for this session.
+        }
         send("ResultAdded", { ...data, key: result.key });
         break;
       }

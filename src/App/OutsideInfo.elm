@@ -95,7 +95,7 @@ getInfoFromOutside tagger onError =
                 "ResultAdded" ->
                     case decodeValue resultDecoder outsideInfo.data of
                         Ok response ->
-                            tagger <| ResultAdded response.raceKey
+                            tagger <| ResultAdded response.raceKey response.riderKey
 
                         Err e ->
                             onError <| errorToString e
@@ -141,7 +141,7 @@ type InfoForElm
     | RaceAdded String
     | RiderAdded String
     | RiderEdited String
-    | ResultAdded String
+    | ResultAdded String String
     | ResultEdited String
     | UserLoaded String
     | UserSignedOut

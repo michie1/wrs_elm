@@ -65,9 +65,9 @@ urlUpdate route app =
                     ResultAdd.initial
 
                 resultAddWithRaceKey =
-                    { resultAdd | raceKey = raceKey }
+                    { resultAdd | raceKey = raceKey, riderKey = app.lastRiderKey }
             in
-            ( { app | page = App.Page.ResultAdd resultAddWithRaceKey }
+            ( App.Model.validateResultRider { app | page = App.Page.ResultAdd resultAddWithRaceKey }
             , Task.attempt (always Msg.Noop) (Browser.Dom.focus "result")
             )
 
