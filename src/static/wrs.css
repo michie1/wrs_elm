@@ -641,6 +641,10 @@ body, button, input, select, textarea {
 .menu .menu-label a { display: block; }
 .menu .menu-label a, .menu theme-picker { padding: .25rem .75rem; }
 .menu-list a { line-height: 1.45; }
+[data-theme="dark"] .menu-list a:not(.is-active) { background-color: transparent; }
+[data-theme="dark"] .menu-list a:not(.is-active):is(:hover, :focus-visible) {
+  background-color: var(--hover-bg);
+}
 .archive { margin-block: 1rem; border-block: 1px solid var(--border-light); }
 .archive summary { padding: .85rem .65rem; cursor: pointer; font-weight: 600; }
 .side-nav { margin: 1.5rem 0 2rem; }
